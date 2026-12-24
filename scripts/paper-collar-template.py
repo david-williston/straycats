@@ -88,13 +88,14 @@ QUIET = 4          # modules of clear space kept around each code
 TEXT = {
     "en": dict(
         title="Paper collar for a friendly stray",
+        disclaimer="This collar has not been tested. Use at your own risk.",
         steps=[
             ["1. Print on plain printer paper, not card. Cut along the dashed lines."],
             ["2. Write your phone number on the strip. Scan the code, or visit straycats.love/c, to learn more.",
              "    If the cat is in the StrayCats app, write its ID on the strip."],
             ["3. Only for a friendly cat you can handle easily. Never a nervous or feral cat, and not for kittens."],
             ["4. Wrap it loosely around the neck: two fingers should slide under it easily."],
-            ["5. Overlap the ends and tape them together with one small piece of tape, paper to paper. Never tape the whole collar: plain paper tears if the collar",
+            ["5. Overlap the ends and tape them together with one small piece of tape, paper to paper. Never tape the whole collar: plain paper should tear if the collar",
              "    snags, but tape stops it tearing. No tape on fur."],
             ["6. Check on the cat, and take the collar off if it bothers them."],
         ],
@@ -104,13 +105,14 @@ TEXT = {
     ),
     "es": dict(
         title="Collar de papel para un gato callejero amistoso",
+        disclaimer="Este collar no se ha probado. Úsalo bajo tu propio riesgo.",
         steps=[
             ["1. Imprime en papel normal de impresora, no en cartulina. Recorta por las líneas de puntos."],
             ["2. Escribe tu número de teléfono en la tira. Escanea el código, o visita straycats.love/es/c, para saber más.",
              "    Si el gato está en la app de StrayCats, escribe su ID en la tira."],
             ["3. Solo para un gato amistoso que puedas manipular con facilidad. Nunca para un gato nervioso o feral, ni para gatitos."],
             ["4. Ponlo suelto alrededor del cuello: deben caber dos dedos debajo con facilidad."],
-            ["5. Superpone los extremos y pégalos con un solo trocito de cinta, papel con papel. Nunca cubras todo el collar con cinta: el papel normal se rompe si el collar",
+            ["5. Superpone los extremos y pégalos con un solo trocito de cinta, papel con papel. Nunca cubras todo el collar con cinta: el papel normal debería romperse si el collar",
              "    se engancha, pero la cinta impide que se rompa. Nada de cinta sobre el pelo."],
             ["6. Revisa al gato y quita el collar si le molesta."],
         ],
@@ -201,6 +203,7 @@ def build(lang, size):
 
     y = H - MARGIN - 5
     p.text(left, y, t["title"], 16, bold=True)
+    p.text(left + 138, y, t["disclaimer"], 10, bold=True)
     p.paw(right - 4, y + 0.5, 1.0)
     y -= 6
     for step in t["steps"]:

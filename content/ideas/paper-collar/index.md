@@ -5,7 +5,7 @@ weight: 520
 tags: ["lost-and-found", "safety", "community"]
 summary: "A loose paper strip around a friendly cat's neck asks, \"Is this cat yours?\" It isn't a new idea, but StrayCats could make it a bridge between people who use the platform and people who don't."
 question: "If you found a friendly cat wandering and weren't sure whose it was, would you try a paper collar, and what would you want written on it?"
-updated: 2026-11-20
+updated: 2026-12-24
 cover:
   image: "cover.jpg"
   alt: "A tabby-and-white cat with green eyes wearing a white paper collar printed with the straycats.love logo, beside a printed sheet of paper cat collars with one strip torn out"
@@ -25,7 +25,7 @@ the cat has an owner who has been searching, the owner can see the strip and get
 
 ## Print your own
 
-The simplest version now exists. Print it on plain printer paper, cut out a strip, write your phone number on it and put it loosely on a friendly cat. Plain paper tears easily, which is the point. Please read [Safety comes first](#safety-comes-first) before you use one.
+The simplest version now exists. Print it on plain printer paper, cut out a strip, write your phone number on it and put it loosely on a friendly cat. Plain paper should tear if the collar snags, but this hasn't been tested, so use it at your own risk, as the disclaimer on the sheet says. Please read [Safety comes first](#safety-comes-first) before you use one.
 
 - [Paper collar template, A4 (PDF)](paper-collar-template-a4.pdf)
 - [Paper collar template, US Letter (PDF)](paper-collar-template-letter.pdf)
@@ -33,7 +33,7 @@ The simplest version now exists. Print it on plain printer paper, cut out a stri
 
 It is free. Each strip has a QR code that opens a permanent StrayCats page for whoever finds the cat, a blank line for your phone number and another for the cat's ID from the app, once it has one. There is still no NFC tag.
 
-{{< photo src="paper-collar-template-preview.png" alt="A landscape printed page titled Paper collar for a friendly stray, with short instructions at the top and six long dashed-line strips below. Each strip reads Is this your cat? Please call me., with blank Phone and Cat ID lines, straycats.love, a small paw print and a QR code, and a shaded tape here zone at the right-hand end" caption="The English A4 template. Six strips to a page, 277 mm long, each with a QR code and a blank Cat ID line." >}}
+{{< photo src="paper-collar-template-preview.png" alt="A landscape printed page titled Paper collar for a friendly stray, with a disclaimer that the collar has not been tested, short instructions at the top and six long dashed-line strips below. Each strip reads Is this your cat? Please call me., with blank Phone and Cat ID lines, straycats.love, a small paw print and a QR code, and a shaded tape here zone at the right-hand end" caption="The English A4 template. Six strips to a page, 277 mm long, each with a QR code and a blank Cat ID line." >}}
 
 ## Not a new idea
 

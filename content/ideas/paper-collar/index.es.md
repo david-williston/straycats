@@ -6,7 +6,7 @@ weight: 520
 tags: ["perdidos-y-encontrados", "seguridad", "comunidad"]
 summary: "Una tira de papel suelta al cuello de un gato amistoso pregunta: \"¿Este gato es tuyo?\" No es una idea nueva, pero StrayCats podría convertirla en un puente entre quienes usan la plataforma y quienes no."
 question: "Si encontraras a un gato amistoso y no supieras de quién es, ¿probarías un collar de papel, y qué querrías que dijera?"
-updated: 2026-11-20
+updated: 2026-12-24
 cover:
   image: "cover.jpg"
   alt: "Un gato atigrado y blanco de ojos verdes con un collar de papel blanco impreso con el logo de straycats.love, junto a una hoja impresa de collares de papel para gatos con una tira ya arrancada"
@@ -28,7 +28,7 @@ comunicarse.
 
 ## Imprime el tuyo
 
-Ya existe la versión más sencilla. Imprímela en papel normal de impresora, recorta una tira, escribe tu número de teléfono y ponla suelta a un gato amistoso. El papel normal se rompe con facilidad, y de eso se trata. Lee antes [Primero, la seguridad](#primero-la-seguridad).
+Ya existe la versión más sencilla. Imprímela en papel normal de impresora, recorta una tira, escribe tu número de teléfono y ponla suelta a un gato amistoso. El papel normal debería romperse si el collar se engancha, pero no se ha probado, así que úsalo bajo tu propio riesgo, como dice el aviso de la hoja. Lee antes [Primero, la seguridad](#primero-la-seguridad).
 
 - [Plantilla de collar de papel, A4 (PDF)](plantilla-collar-de-papel-a4.pdf)
 - [Plantilla de collar de papel, Carta (PDF)](plantilla-collar-de-papel-carta.pdf)
@@ -36,7 +36,7 @@ Ya existe la versión más sencilla. Imprímela en papel normal de impresora, re
 
 Es gratis. Cada tira lleva un código QR que abre una página permanente de StrayCats para quien encuentre al gato, una línea en blanco para tu teléfono y otra para el ID del gato en la app, cuando lo tenga. Sigue sin llevar etiqueta NFC.
 
-{{< photo src="plantilla-collar-de-papel-vista.png" alt="Una página impresa en horizontal con el título Collar de papel para un gato callejero amistoso, instrucciones breves arriba y seis tiras largas con líneas de puntos debajo. Cada tira dice ¿Es tu gato? Por favor, llámame., con líneas en blanco para el teléfono y el ID del gato, straycats.love, una huellita de gato y un código QR, y una zona sombreada de cinta aquí en el extremo derecho" caption="La plantilla en español, tamaño A4. Seis tiras por página, de 277 mm de largo, cada una con un código QR y una línea en blanco para el ID del gato." >}}
+{{< photo src="plantilla-collar-de-papel-vista.png" alt="Una página impresa en horizontal con el título Collar de papel para un gato callejero amistoso, un aviso de que el collar no se ha probado, instrucciones breves arriba y seis tiras largas con líneas de puntos debajo. Cada tira dice ¿Es tu gato? Por favor, llámame., con líneas en blanco para el teléfono y el ID del gato, straycats.love, una huellita de gato y un código QR, y una zona sombreada de cinta aquí en el extremo derecho" caption="La plantilla en español, tamaño A4. Seis tiras por página, de 277 mm de largo, cada una con un código QR y una línea en blanco para el ID del gato." >}}
 
 ## No es una idea nueva
 
