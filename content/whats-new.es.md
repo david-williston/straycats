@@ -12,6 +12,15 @@ comments: false
 ¿Ya habías venido? Esto es lo nuevo y lo que ha cambiado, empezando por lo más reciente. Las
 páginas que cambiaron también dicen **Nuevo** o **Actualizado** debajo de su título.
 
+## 24 de diciembre de 2026: Un aviso más claro en el collar de papel
+
+*Versión v2026.12.24*
+
+- **Actualizado:** el [collar de papel para imprimir](/es/ideas/collar-de-papel/#imprime-el-tuyo)
+  ahora dice arriba de la hoja que no se ha probado y que lo usas bajo tu propio riesgo. El
+  papel normal debería romperse si el collar se engancha, pero no lo he probado. Si imprimiste
+  una copia anterior, vale el mismo aviso.
+
 ## 20 de noviembre de 2026 (la más reciente): Imprime tu propio collar de papel
 
 *Versión v2026.11.20.3*

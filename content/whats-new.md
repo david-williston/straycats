@@ -11,6 +11,15 @@ comments: false
 Been here before? Here's what's new and what's changed, newest first. Pages that changed
 also say **New** or **Updated** under their title.
 
+## December 24, 2026: A clearer warning on the paper collar
+
+*Version v2026.12.24*
+
+- **Updated:** the [printable paper collar](/ideas/paper-collar/#print-your-own) now says at the
+  top of the sheet that it has not been tested and that you use it at your own risk. Plain paper
+  should tear if the collar snags, but I haven't tested that. If you printed an earlier copy,
+  the same warning applies.
+
 ## November 20, 2026 (newest): Print your own paper collar
 
 *Version v2026.11.20.3*
