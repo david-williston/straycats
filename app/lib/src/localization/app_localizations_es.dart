@@ -53,6 +53,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get giveCatAName => 'Ponle un nombre a este gato';
 
   @override
+  String get edit => 'Editar';
+
+  @override
+  String get showMap => 'Mapa';
+
+  @override
+  String get hideMap => 'Ocultar mapa';
+
+  @override
+  String get storyHeading => 'Historia';
+
+  @override
+  String get add => 'Añadir';
+
+  @override
   String get language => 'Idioma';
 
   @override
@@ -537,9 +552,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lifeRememberedConflictOnly =>
       'Hay dos fechas registradas de su fallecimiento';
-
-  @override
-  String get catLooksTitle => 'Sobre este gato';
 
   @override
   String get catSexLabel => 'Sexo';

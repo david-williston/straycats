@@ -106,3 +106,17 @@ String? catCoatLine(AppLocalizations l10n, CatHair? hair, CatColour? colour) {
   if (hairText == null) return colourText;
   return '$hairText · ${colourText.toLowerCase()}';
 }
+
+/// "Female · short hair · tabby": what is set of the sex and the coat, or
+/// null when nothing is. Only the first word starts with a capital.
+String? catLooksSummary(
+  AppLocalizations l10n,
+  CatSex? sex,
+  CatHair? hair,
+  CatColour? colour,
+) {
+  final coat = catCoatLine(l10n, hair, colour);
+  if (sex == null) return coat;
+  final sexText = catSexName(l10n, sex);
+  return coat == null ? sexText : '$sexText · ${coat.toLowerCase()}';
+}

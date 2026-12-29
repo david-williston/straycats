@@ -46,7 +46,7 @@ void main() {
   }
 
   Future<void> chooseToAdd(WidgetTester tester, String label) async {
-    await tester.tap(find.text('Add to story'));
+    await tester.tap(find.byTooltip('Add to story'));
     await tester.pumpAndSettle();
     await tester.tap(find.text(label));
     await tester.pumpAndSettle();
@@ -165,7 +165,7 @@ void main() {
       expect(find.text('Falleció el 16 sept 2026'), findsWidgets);
       expect(find.text('Dormía al sol'), findsOneWidget);
       expect(find.text('Lo registraste tú'), findsNWidgets(2));
-      expect(find.text('Añadir a su historia'), findsOneWidget);
+      expect(find.byTooltip('Añadir a su historia'), findsOneWidget);
       expect(find.text('alrededor de 2019 – 16 sept 2026'), findsOneWidget);
     });
 
@@ -184,7 +184,7 @@ void main() {
       expect(find.text('Passed away Sep 16, 2026'), findsWidgets);
       expect(find.text('Mar 2, 2025 – Sep 16, 2026'), findsOneWidget);
       // The record stays open.
-      expect(find.text('Add to story'), findsOneWidget);
+      expect(find.byTooltip('Add to story'), findsOneWidget);
     });
   });
 
@@ -254,7 +254,7 @@ void main() {
         ev(LifeEventType.died, const PartialDate.day(2026, 9, 16)),
       ]);
       final badge = tester.getRect(find.byType(LifeBadge));
-      final button = tester.getRect(find.text('Add to story'));
+      final button = tester.getRect(find.byTooltip('Add to story'));
       expect(button.top, greaterThanOrEqualTo(badge.bottom));
       expect(find.text('Passed away Sep 16, 2026'), findsWidgets);
     });
@@ -391,7 +391,7 @@ void main() {
         expect(repo.addedEvents.single.$2.type, LifeEventType.died);
         expect(find.textContaining('Welcome home'), findsNothing);
         expect(find.textContaining('Passed away '), findsWidgets);
-        expect(find.text('Add to story'), findsOneWidget);
+        expect(find.byTooltip('Add to story'), findsOneWidget);
       },
     );
 
@@ -492,7 +492,7 @@ void main() {
       await tester.pump();
       await openCard(tester, 'Ninja');
 
-      await tester.tap(find.text('Add to story'));
+      await tester.tap(find.byTooltip('Add to story'));
       await tester.pumpAndSettle();
       expect(
         find.text('Already in the story: Born around 2019'),
@@ -797,7 +797,7 @@ void main() {
       await tester.pump();
       await openCard(tester, 'Ninja');
 
-      await tester.tap(find.text('Add'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Add'));
       await tester.pumpAndSettle();
       expect(find.text('Sterilised'), findsOneWidget);
       expect(repo.wroteAnything, isFalse);
@@ -831,7 +831,7 @@ void main() {
       await tester.pump();
       await openCard(tester, 'Ninja');
 
-      await tester.tap(find.text('Añadir a su historia'));
+      await tester.tap(find.byTooltip('Añadir a su historia'));
       await tester.pumpAndSettle();
       for (final t in [
         'Se perdió',
@@ -861,6 +861,8 @@ void main() {
       await pumpApp(tester, cats: repo);
       await tester.pump();
       await tester.tap(find.text('No name yet'));
+      await tester.pumpAndSettle();
+      await tester.tap(editCatButton);
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).first, 'Ninja');
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -963,8 +965,10 @@ void main() {
       expect(find.text('Missing since Nov 3, 2026'), findsWidgets);
       expect(find.text('Born around 2019'), findsOneWidget);
       expect(find.text('near the market'), findsOneWidget);
-      expect(find.text('Add to story'), findsNothing);
-      expect(find.byIcon(Icons.edit_note), findsNothing);
+      expect(find.byTooltip('Add to story'), findsNothing);
+      expect(find.byIcon(Icons.add), findsNothing);
+      expect(editCatButton, findsNothing);
+      expect(find.text('Edit'), findsNothing);
       // No nudge, no ear-tip offer: they ask something.
       expect(find.textContaining('Found?'), findsNothing);
       expect(find.textContaining('Ear-tipped'), findsNothing);
@@ -986,14 +990,14 @@ void main() {
         const Locale('es'),
       );
       expect(find.text('Puede que no coincidan — revísalos'), findsOneWidget);
-      expect(find.text('Añadir a su historia'), findsNothing);
+      expect(find.byTooltip('Añadir a su historia'), findsNothing);
     });
 
     testWidgets('a cat with no story shows no story area at all', (
       tester,
     ) async {
       await pumpCard(tester, cat('1', 'Ninja', [1000]), const Locale('es'));
-      expect(find.text('Añadir a su historia'), findsNothing);
+      expect(find.byTooltip('Añadir a su historia'), findsNothing);
       expect(find.textContaining('Falleció'), findsNothing);
     });
   });

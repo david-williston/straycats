@@ -99,8 +99,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(CatCard), findsOneWidget);
-    final name = tester.widget<TextField>(find.byType(TextField));
-    expect(name.readOnly, isTrue);
+    expect(find.byType(TextField), findsNothing);
+    expect(editCatButton, findsNothing);
+    expect(find.byTooltip('Add to story'), findsNothing);
     expect(otherPhotos.asked.toSet(), {'u1/55'});
 
     // Tapping an encounter selects it but offers no edit or delete.
@@ -108,6 +109,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Save'), findsNothing);
     expect(find.text('Delete'), findsNothing);
+    expect(find.text('Edit'), findsNothing);
     expect(find.byIcon(Icons.delete_outline), findsNothing);
 
     // Leaving writes nothing: not as me, not as them.

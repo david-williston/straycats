@@ -13,13 +13,13 @@ import '../domain/life.dart';
 import '../domain/life_event.dart';
 import '../domain/partial_date.dart';
 import 'cats_controller.dart';
-import 'life_badge.dart';
 import 'story_actions.dart';
 
-/// On the cat card, above the timeline: the badge derived from the story,
-/// an "Add to story" button (unless [readOnly], as for an admin), and the
-/// quiet notices: conflicts to check, "Seen on 12 Nov. Found?" and the
-/// ear-tip offer. Notices that ask something are hidden when read only.
+/// On the cat card, above the timeline: the "Story" heading with its Add
+/// button (unless [readOnly], as for an admin) and the quiet notices:
+/// conflicts to check, "Seen on 12 Nov. Found?" and the ear-tip offer.
+/// Notices that ask something are hidden when read only, and so is the
+/// heading when there is no story at all.
 class StorySection extends ConsumerWidget {
   const StorySection({super.key, required this.cat, this.readOnly = false});
 
@@ -29,29 +29,41 @@ class StorySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final life = cat.life;
-    final hasBadge = life.state != LifeState.known;
+    if (readOnly && cat.encounters.isEmpty && cat.events.isEmpty) {
+      return const SizedBox.shrink();
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // The badge has the full width (a long sentence wraps); the button
-          // sits on its own row below.
-          if (hasBadge)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LifeBadge(cat: cat),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.storyHeading,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                ),
+                if (!readOnly)
+                  Tooltip(
+                    message: l10n.storyAdd,
+                    child: TextButton.icon(
+                      onPressed: () => addToStory(context, ref, cat),
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.add),
+                    ),
+                  ),
+              ],
             ),
-          if (!readOnly)
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                onPressed: () => addToStory(context, ref, cat),
-                icon: const Icon(Icons.edit_note),
-                label: Text(l10n.storyAdd),
-              ),
-            ),
+          ),
           if (life.conflicts.isNotEmpty) ConflictNotice(life: life),
           if (!readOnly && life.nudge != null)
             _NudgeFound(cat: cat, seen: life.nudge!),
@@ -178,32 +190,45 @@ class _EarTipOffer extends ConsumerWidget {
     final notifier = ref.read(earTipAnsweredProvider.notifier);
     return Padding(
       padding: const EdgeInsets.only(top: 4),
-      child: Row(
+      // The buttons have their own row, so the question fits a small screen
+      // and large text.
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
-            Icons.medical_services_outlined,
-            size: 18,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              l10n.storyEarTipOffer,
-              style: theme.textTheme.bodyMedium?.copyWith(
+          Row(
+            children: [
+              Icon(
+                Icons.medical_services_outlined,
+                size: 18,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
-            ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.storyEarTipOffer,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => notifier.answer(cat.id),
-            child: Text(l10n.storyEarTipNotNow),
-          ),
-          FilledButton.tonal(
-            onPressed: () {
-              notifier.answer(cat.id);
-              addToStory(context, ref, cat, type: LifeEventType.sterilised);
-            },
-            child: Text(l10n.storyEarTipAdd),
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            overflowAlignment: OverflowBarAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () => notifier.answer(cat.id),
+                child: Text(l10n.storyEarTipNotNow),
+              ),
+              FilledButton.tonal(
+                onPressed: () {
+                  notifier.answer(cat.id);
+                  addToStory(context, ref, cat, type: LifeEventType.sterilised);
+                },
+                child: Text(l10n.storyEarTipAdd),
+              ),
+            ],
           ),
         ],
       ),

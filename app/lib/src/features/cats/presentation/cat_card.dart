@@ -17,21 +17,23 @@ import '../../share/presentation/share_card_page.dart';
 import '../data/local_photo_cache.dart';
 import '../domain/cat.dart';
 import '../domain/encounter.dart';
+import '../domain/life.dart';
 import 'cat_tile.dart';
 import 'cats_controller.dart';
 import 'encounter_details_form.dart';
+import 'life_badge.dart';
 import 'story_widgets.dart';
 import '../domain/life_event.dart';
 import 'cat_looks.dart';
 import 'story_actions.dart';
 
-/// The cat card: a photo large (pinch to zoom), its name, and every
-/// encounter newest first with its details and note (tap one to show its
-/// photo and edit or delete it). The trimmed name is
-/// saved when the card closes; submitting the field closes it.
+/// The cat card: a photo large (pinch to zoom), the name with an Edit button
+/// (name and looks, in a sheet), where the cat is seen, and its story: every
+/// encounter and life entry newest first. Tapping an encounter shows its
+/// photo; the shown one has its own Edit button. The page scrolls.
 ///
 /// With [ownerUid] it is another person's cat, shown to an admin: read only
-/// (no rename, no editing or deleting) and with the owner's photos.
+/// (no editing, adding, deleting or sharing) and with the owner's photos.
 class CatCard extends ConsumerStatefulWidget {
   const CatCard({super.key, required this.cat, this.ownerUid});
 
@@ -45,9 +47,13 @@ class CatCard extends ConsumerStatefulWidget {
 }
 
 class _CatCardState extends ConsumerState<CatCard> {
-  late final _name = TextEditingController(text: widget.cat.name);
+  final _zoom = TransformationController();
   int _shown = 0;
   bool _showMap = false;
+
+  /// Fingers on the photo, and whether the page is held still for them.
+  int _onPhoto = 0;
+  bool _holdPage = false;
 
   /// The cat as it is now, so edits and deletes show at once.
   Cat get _cat => widget.readOnly
@@ -166,8 +172,95 @@ class _CatCardState extends ConsumerState<CatCard> {
       )
       .value;
 
-  /// "Seen around X, Y" over the encounters; tap to show the approximate
-  /// areas on a small map.
+  /// The photo, [height] tall. In a page that scrolls, a pinch (or a drag
+  /// while zoomed in) must move the photo and not the page, so the page is
+  /// held still for those.
+  Widget _photoView(List<Encounter> history, int shown, double height) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Listener(
+        onPointerDown: (_) {
+          _onPhoto++;
+          if (_onPhoto > 1 || _zoom.value.getMaxScaleOnAxis() > 1.01) {
+            setState(() => _holdPage = true);
+          }
+        },
+        onPointerUp: (_) => _liftedFromPhoto(),
+        onPointerCancel: (_) => _liftedFromPhoto(),
+        // The rounded corners follow the photo, not the space beside it.
+        child: Center(
+          child: SizedBox(
+            height: height,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(catRadius * 1.5),
+              child: ColoredBox(
+                color: theme.colorScheme.surfaceContainerHighest,
+                child: Hero(
+                  tag: CatTile.heroTag(widget.cat, widget.ownerUid),
+                  child: InteractiveViewer(
+                    transformationController: _zoom,
+                    child: CatPhoto(
+                      history.isEmpty ? null : _photo(history[shown]),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _liftedFromPhoto() {
+    if (_onPhoto > 0) _onPhoto--;
+    if (_onPhoto == 0 && _holdPage) setState(() => _holdPage = false);
+  }
+
+  /// The name as a title, with the button that edits it and the looks.
+  Widget _title(Cat cat, AppLocalizations l10n, ThemeData theme) {
+    final named = cat.name.isNotEmpty;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  named
+                      ? cat.name
+                      : widget.readOnly
+                      ? l10n.shareCardNoName
+                      : l10n.giveCatAName,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: named
+                        ? theme.colorScheme.onSurface
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+            if (!widget.readOnly)
+              TextButton.icon(
+                onPressed: () => editCat(context, cat),
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(l10n.edit),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// "Seen around X, Y", with a button that shows the approximate areas on a
+  /// small map.
   Widget _seenAround(
     List<Encounter> history,
     AppLocalizations l10n,
@@ -186,40 +279,37 @@ class _CatCardState extends ConsumerState<CatCard> {
       if (!areas.contains(p.area)) areas.add(p.area);
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            onTap: () => setState(() => _showMap = !_showMap),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.place_outlined,
-                  size: 18,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    names.isEmpty
-                        ? l10n.placeAroundUnnamed
-                        : l10n.seenAround(names.join(', ')),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+          Row(
+            children: [
+              Icon(
+                Icons.place_outlined,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  names.isEmpty
+                      ? l10n.placeAroundUnnamed
+                      : l10n.seenAround(names.join(', ')),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                Icon(
-                  _showMap ? Icons.expand_less : Icons.expand_more,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ],
-            ),
+              ),
+              TextButton(
+                onPressed: () => setState(() => _showMap = !_showMap),
+                child: Text(_showMap ? l10n.hideMap : l10n.showMap),
+              ),
+            ],
           ),
           if (_showMap)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(right: 8, bottom: 8),
               child: PlaceMap(areas: areas, height: 160),
             ),
         ],
@@ -227,7 +317,7 @@ class _CatCardState extends ConsumerState<CatCard> {
     );
   }
 
-  /// The card image's content: the latest photo, the name as typed, the
+  /// The card image's content: the latest photo, the name, the
   /// most recent neighbourhood and its area, and when the cat was first met.
   /// Null when there is no photo here to put on it.
   ShareCardData? _shareData(Cat cat) {
@@ -240,7 +330,7 @@ class _CatCardState extends ConsumerState<CatCard> {
         .where((p) => p?.neighbourhood != null)
         .firstOrNull;
     return ShareCardData(
-      name: _name.text,
+      name: cat.name,
       photo: photo,
       firstMet: history.last.time,
       neighbourhood: place?.neighbourhood,
@@ -287,7 +377,8 @@ class _CatCardState extends ConsumerState<CatCard> {
     );
   }
 
-  /// One encounter of the timeline: its photo, date, place and details.
+  /// One encounter of the timeline: its photo, date, place and details. A tap
+  /// shows its photo at the top; the shown one has an Edit button.
   Widget _encounterCard(
     Cat cat,
     int i,
@@ -313,8 +404,9 @@ class _CatCardState extends ConsumerState<CatCard> {
         ),
         child: InkWell(
           onTap: () {
+            // Another photo starts unzoomed.
+            if (i != shown) _zoom.value = Matrix4.identity();
             setState(() => _shown = i);
-            if (!widget.readOnly) _edit(cat, e);
           },
           child: Padding(
             padding: const EdgeInsets.all(8),
@@ -354,6 +446,17 @@ class _CatCardState extends ConsumerState<CatCard> {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall,
                   ),
+                if (selected && !widget.readOnly)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Tooltip(
+                      message: l10n.editEncounter,
+                      child: TextButton(
+                        onPressed: () => _edit(cat, e),
+                        child: Text(l10n.edit),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -364,7 +467,7 @@ class _CatCardState extends ConsumerState<CatCard> {
 
   @override
   void dispose() {
-    _name.dispose();
+    _zoom.dispose();
     super.dispose();
   }
 
@@ -377,73 +480,45 @@ class _CatCardState extends ConsumerState<CatCard> {
     final history = cat.history;
     final shown = _shown < history.length ? _shown : 0;
     final story = _story(cat, history);
-    return PopScope(
-      onPopInvokedWithResult: (_, _) {
-        if (widget.readOnly) return;
-        ref
-            .read(catsControllerProvider.notifier)
-            .rename(widget.cat.id, _name.text.trim());
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          actions: [
-            // Only your own cats: an admin's read-only view never shares.
-            if (!widget.readOnly)
-              if (_shareData(cat) case final data?)
-                IconButton(
-                  icon: const Icon(Icons.ios_share),
-                  tooltip: l10n.shareCard,
-                  onPressed: () => _share(data),
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          // Only your own cats: an admin's read-only view never shares.
+          if (!widget.readOnly)
+            if (_shareData(cat) case final data?)
+              IconButton(
+                icon: const Icon(Icons.ios_share),
+                tooltip: l10n.shareCard,
+                onPressed: () => _share(data),
+              ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: _holdPage ? const NeverScrollableScrollPhysics() : null,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _photoView(
+                  history,
+                  shown,
+                  (constraints.maxHeight * 0.4).clamp(200.0, 520.0),
                 ),
-          ],
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(catRadius * 1.5),
-                  child: ColoredBox(
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    child: Hero(
-                      tag: CatTile.heroTag(widget.cat, widget.ownerUid),
-                      child: InteractiveViewer(
-                        child: CatPhoto(
-                          history.isEmpty ? null : _photo(history[shown]),
-                          fit: BoxFit.contain,
-                        ),
-                      ),
+                _title(cat, l10n, theme),
+                CatLooksLine(cat: cat),
+                if (cat.life.state != LifeState.known)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: LifeBadge(cat: cat),
                     ),
                   ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: TextField(
-                controller: _name,
-                readOnly: widget.readOnly,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.done,
-                decoration: InputDecoration(
-                  labelText: l10n.name,
-                  hintText: l10n.giveCatAName,
-                ),
-                onSubmitted: widget.readOnly
-                    ? null
-                    : (_) => Navigator.of(context).pop(),
-              ),
-            ),
-            CatLooksLine(cat: cat, readOnly: widget.readOnly),
-            StorySection(cat: cat, readOnly: widget.readOnly),
-            _seenAround(history, l10n, theme),
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(context).height * 0.4,
-              ),
-              child: SingleChildScrollView(
-                child: SingleChildScrollView(
+                _seenAround(history, l10n, theme),
+                StorySection(cat: cat, readOnly: widget.readOnly),
+                SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   child: IntrinsicHeight(
@@ -466,9 +541,9 @@ class _CatCardState extends ConsumerState<CatCard> {
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

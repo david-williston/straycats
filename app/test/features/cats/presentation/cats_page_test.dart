@@ -76,6 +76,8 @@ void main() {
 
     await tester.tap(find.text('No name yet'));
     await tester.pumpAndSettle();
+    await tester.tap(editCatButton);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Ninja');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();

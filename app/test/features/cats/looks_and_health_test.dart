@@ -242,7 +242,7 @@ void main() {
       await tester.tap(find.text('Ciccio'));
       await tester.pumpAndSettle();
       expect(find.text('Neutered in 2021'), findsOneWidget);
-      await tester.tap(find.text('Add to story'));
+      await tester.tap(find.byTooltip('Add to story'));
       await tester.pumpAndSettle();
       expect(find.text('Neutered'), findsOneWidget);
       expect(find.text('Sterilised'), findsNothing);
@@ -258,7 +258,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Luna'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Añadir a su historia'));
+      await tester.tap(find.byTooltip('Añadir a su historia'));
       await tester.pumpAndSettle();
       expect(find.text('Esterilizada'), findsOneWidget);
       expect(find.text('Salud'), findsOneWidget);
@@ -272,7 +272,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Luna'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('About this cat'));
+      await tester.tap(editCatButton);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Female'));
       await tester.pumpAndSettle();
@@ -294,7 +294,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Luna'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('About this cat'));
+      await tester.tap(editCatButton);
       await tester.pumpAndSettle();
       // Every row starts on Not sure.
       expect(find.text('Not sure'), findsNWidgets(3));
@@ -309,6 +309,39 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
       expect(find.text('Short hair · tabby'), findsOneWidget);
+    });
+
+    testWidgets('sex leads the line, and only what is set shows', (
+      tester,
+    ) async {
+      final repo = FakeCatRepository([
+        cat('1', 'Luna', [1000]).withLooks(
+          sex: CatSex.female,
+          hair: CatHair.short,
+          colour: CatColour.tabby,
+        ),
+      ]);
+      await pumpApp(tester, cats: repo);
+      await tester.pump();
+      await tester.tap(find.text('Luna'));
+      await tester.pumpAndSettle();
+      expect(find.text('Female · short hair · tabby'), findsOneWidget);
+    });
+
+    test('the looks line, in both languages', () {
+      final en = lookupAppLocalizations(const Locale('en'));
+      final es = lookupAppLocalizations(const Locale('es'));
+      expect(catLooksSummary(en, null, null, null), isNull);
+      expect(catLooksSummary(en, CatSex.male, null, null), 'Male');
+      expect(
+        catLooksSummary(en, CatSex.female, null, CatColour.black),
+        'Female · black',
+      );
+      expect(catLooksSummary(en, null, CatHair.long, null), 'Long hair');
+      expect(
+        catLooksSummary(es, CatSex.female, CatHair.short, CatColour.tabby),
+        'Hembra · pelo corto · atigrado',
+      );
     });
 
     testWidgets('the line reads in Spanish', (tester) async {
@@ -334,6 +367,8 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('No name yet'));
       await tester.pumpAndSettle();
+      await tester.tap(editCatButton);
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).first, 'Ninja');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
@@ -356,7 +391,7 @@ void main() {
       await pumpApp(tester, cats: repo);
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.text('Add to story'));
+      await tester.tap(find.byTooltip('Add to story'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Health'));
       await tester.pumpAndSettle();
@@ -395,7 +430,7 @@ void main() {
       await pumpApp(tester, cats: repo);
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.text('Add to story'));
+      await tester.tap(find.byTooltip('Add to story'));
       await tester.pumpAndSettle();
       // No "already in the story" for a repeatable type.
       expect(find.textContaining('Already in the story'), findsNothing);
@@ -460,7 +495,7 @@ void main() {
       await pumpApp(tester, cats: repo, locale: const Locale('es'));
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.text('Añadir a su historia'));
+      await tester.tap(find.byTooltip('Añadir a su historia'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Salud'));
       await tester.pumpAndSettle();

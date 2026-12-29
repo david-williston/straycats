@@ -93,8 +93,7 @@ void main() {
     await tester.tap(find.text('Ciccio'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Sleeps on the red car'));
-    await tester.pumpAndSettle();
+    await editShownEncounter(tester);
     expect(find.text('Edit encounter'), findsOneWidget);
 
     await tester.tap(find.text('Gave water'));
@@ -125,8 +124,7 @@ void main() {
     await tester.tap(find.text('Ciccio'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Sleeps on the red car'));
-    await tester.pumpAndSettle();
+    await editShownEncounter(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     expect(find.text('Delete this encounter?'), findsOneWidget);
@@ -135,8 +133,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.deleted, isEmpty);
 
-    await tester.tap(find.text('Sleeps on the red car'));
-    await tester.pumpAndSettle();
+    await editShownEncounter(tester);
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     await tester.tap(
@@ -165,8 +162,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Durmiendo, Muy delgado, Le di de comer'), findsOneWidget);
 
-    await tester.tap(find.text('Sleeps on the red car'));
-    await tester.pumpAndSettle();
+    await editShownEncounter(tester, 'Editar');
     expect(find.text('Editar encuentro'), findsOneWidget);
     expect(find.text('¿Qué estaba haciendo?'), findsOneWidget);
     expect(find.text('¿Cómo se veía?'), findsOneWidget);

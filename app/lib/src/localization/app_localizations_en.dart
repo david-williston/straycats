@@ -52,6 +52,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveCatAName => 'Give this cat a name';
 
   @override
+  String get edit => 'Edit';
+
+  @override
+  String get showMap => 'Map';
+
+  @override
+  String get hideMap => 'Hide map';
+
+  @override
+  String get storyHeading => 'Story';
+
+  @override
+  String get add => 'Add';
+
+  @override
   String get language => 'Language';
 
   @override
@@ -533,9 +548,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lifeRememberedConflictOnly =>
       'Two dates recorded for when this cat passed away';
-
-  @override
-  String get catLooksTitle => 'About this cat';
 
   @override
   String get catSexLabel => 'Sex';

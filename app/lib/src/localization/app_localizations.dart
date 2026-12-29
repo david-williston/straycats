@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -170,17 +167,47 @@ abstract class AppLocalizations {
   /// **'Name (optional)'**
   String get nameOptional;
 
-  /// Label of the name field on a cat's card.
+  /// Label of the name field in the sheet that edits a cat.
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
 
-  /// Hint text inside the name field on a cat's card.
+  /// Muted title of a cat's card when it has no name, and hint inside the name field.
   ///
   /// In en, this message translates to:
   /// **'Give this cat a name'**
   String get giveCatAName;
+
+  /// Short button on a cat's card that edits its name and looks, or the encounter shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// Button next to where a cat is seen, that shows the approximate areas on a small map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get showMap;
+
+  /// Button that hides that map again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide map'**
+  String get hideMap;
+
+  /// Heading above the timeline of a cat's encounters and life entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get storyHeading;
+
+  /// Short button next to the Story heading that adds something to the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
 
   /// Tooltip of the app bar button that opens the language choices, and title of that dialog.
   ///
@@ -680,7 +707,7 @@ abstract class AppLocalizations {
   /// **'{first} – {last}'**
   String lifeRememberedDates(String first, String last);
 
-  /// Button on a cat's card that opens the choices for adding something to the cat's story.
+  /// Tooltip of the Add button on a cat's card, which opens the choices for adding something to the cat's story.
   ///
   /// In en, this message translates to:
   /// **'Add to story'**
@@ -937,12 +964,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two dates recorded for when this cat passed away'**
   String get lifeRememberedConflictOnly;
-
-  /// Quiet line on a cat's card, shown when nothing is set, that opens sex and coat choices. Nothing is required.
-  ///
-  /// In en, this message translates to:
-  /// **'About this cat'**
-  String get catLooksTitle;
 
   /// Label of the optional sex choice on a cat's card.
   ///

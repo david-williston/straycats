@@ -181,3 +181,20 @@ Cat catAt(String id, String name, List<(int, String?)> met) => Cat(
       ),
   ],
 );
+
+/// On the cat card: the button by the name, and the one on the shown
+/// encounter.
+final editCatButton = find.byIcon(Icons.edit_outlined);
+Finder editEncounterButton([String label = 'Edit']) =>
+    find.descendant(of: find.byType(Card), matching: find.text(label));
+
+/// Opens the sheet of the shown encounter.
+Future<void> editShownEncounter(
+  WidgetTester tester, [
+  String label = 'Edit',
+]) async {
+  await tester.ensureVisible(editEncounterButton(label));
+  await tester.pumpAndSettle();
+  await tester.tap(editEncounterButton(label));
+  await tester.pumpAndSettle();
+}

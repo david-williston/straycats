@@ -399,8 +399,7 @@ void main() {
       expect(find.text('Seen around Rinconada'), findsOneWidget);
       expect(find.text('Rinconada'), findsOneWidget);
 
-      await tester.tap(find.text('Rinconada')); // opens the edit sheet
-      await tester.pumpAndSettle();
+      await editShownEncounter(tester);
       expect(find.text('Around Rinconada (approx. 1 km)'), findsOneWidget);
       expect(find.text('Remove place'), findsOneWidget);
     },
@@ -424,8 +423,7 @@ void main() {
     await pumpApp(tester, cats: repo);
     await tester.tap(find.text('Ciccio'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Rinconada'));
-    await tester.pumpAndSettle();
+    await editShownEncounter(tester);
     await tester.tap(find.text('Remove place'));
     await tester.pumpAndSettle();
 
