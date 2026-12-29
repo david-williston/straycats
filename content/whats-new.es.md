@@ -12,6 +12,25 @@ comments: false
 ¿Ya habías venido? Esto es lo nuevo y lo que ha cambiado, empezando por lo más reciente. Las
 páginas que cambiaron también dicen **Nuevo** o **Actualizado** debajo de su título.
 
+## 29 de diciembre de 2026: Tarjetas para un gato perdido y otras grandes noticias
+
+*Versión v2026.12.29*
+
+- **En la app:** puedes crear una tarjeta para un gato perdido, con la fecha, el barrio donde se
+  le vio por última vez y, si quieres, cómo contactarte. Cuando el gato aparece, también hay una
+  tarjeta para eso.
+- **En la app:** también hay tarjetas para un cumpleaños, una esterilización, una vacuna y para
+  recordar a un gato que murió.
+- **En la app:** la tarjeta de siempre para compartir un gato tiene un nuevo diseño, y tú eliges
+  qué lleva.
+- **En la app:** la página de cada gato muestra sus fotos en una tira de película, con su
+  historia debajo.
+- **Actualizado:** [La app, en construcción](/es/app/) tiene cuatro fotos nuevas, y
+  [Cuando un gato desaparece](/es/ideas/cuando-un-gato-desaparece/) muestra un ejemplo de la nueva
+  tarjeta.
+
+La app sigue siendo un prototipo muy temprano, así que todavía no se puede descargar.
+
 ## 24 de diciembre de 2026: Un aviso más claro en el collar de papel
 
 *Versión v2026.12.24*

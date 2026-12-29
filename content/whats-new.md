@@ -11,6 +11,23 @@ comments: false
 Been here before? Here's what's new and what's changed, newest first. Pages that changed
 also say **New** or **Updated** under their title.
 
+## December 29, 2026: Cards for a missing cat, and other big news
+
+*Version v2026.12.29*
+
+- **In the app:** you can make a card for a cat that's missing, with the date, the neighborhood
+  where it was last seen and, if you want, how to reach you. When the cat is found, there's a
+  card for that too.
+- **In the app:** there are also cards for a birthday, being spayed or neutered, a vaccination,
+  and remembering a cat that has died.
+- **In the app:** the everyday card for sharing a cat has a new look, and you choose what goes on
+  it.
+- **In the app:** each cat's page shows its photos on a film strip, with its story below.
+- **Updated:** [The App, Under Construction](/app/) has four new photos, and
+  [When a Cat Goes Missing](/ideas/when-a-cat-goes-missing/) shows an example of the new card.
+
+The app is still an early prototype, so you can't download it yet.
+
 ## December 24, 2026: A clearer warning on the paper collar
 
 *Version v2026.12.24*
