@@ -6,7 +6,7 @@ weight: 550
 tags: ["mascotas-perdidas", "comunidad", "cuidado"]
 summary: "Que un gato desaparezca es de lo más duro que vive quien quiere a los gatos. Las personas que han conocido a ese gato podrían ser la mejor oportunidad de encontrarlo."
 question: "Si desapareciera un gato que conoces, ¿a quién te gustaría avisarle primero, y quién nunca debería enterarse?"
-updated: 2026-10-30
+updated: 2026-12-29
 ---
 
 *Sugerencia de Michael, un lector de mi boletín. Una amiga suya perdió a su gato hace una
@@ -28,6 +28,17 @@ StrayCats ya conecta a un gato con todas las personas que lo han
    parecido. "¿Es el mismo gato?" se vuelve urgente y útil.
 4. **Enviar los avistamientos en privado** a quienes lo buscan, nunca a un mapa público.
 5. **Celebrar la buena noticia.** Cuando aparece un gato, todos los que lo buscaron se enteran.
+
+## Un primer paso en la app
+
+La [app, todavía muy temprana](/app/), ya puede hacer una pequeña parte de esto. Puedes marcar a
+un gato como desaparecido y crear una tarjeta para enviársela tú a la gente. Cuando el gato
+aparece, también hay una tarjeta para eso, con las dos fechas. Los avisos y los avistamientos en
+privado siguen siendo solo ideas.
+
+{{< photo src="missing-card-example-es.jpg" alt="Una tarjeta con una franja roja que dice Perdida, una foto de Lucia, una gata blanca, negra y naranja, y el texto: Se perdió el 29 dic 2026. Última vez por Puerto Escondido. ¿La has visto? Ana, 555 0100." caption="Un ejemplo: Lucia no está perdida y el contacto es inventado." >}}
+
+La tarjeta muestra el barrio, nunca la dirección. Solo lleva un teléfono si tú lo escribes.
 
 ## Los callejeros también desaparecen
 

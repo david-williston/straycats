@@ -5,7 +5,7 @@ weight: 550
 tags: ["lost-pets", "community", "care"]
 summary: "A missing cat is one of the hardest things a person who loves cats goes through. The people who've met that cat may be the best chance of finding it."
 question: "If a cat you knew went missing, who would you want alerted first, and who should never see the alert?"
-updated: 2026-10-30
+updated: 2026-12-29
 ---
 
 *Suggested by Michael, a reader of my newsletter. A friend of his lost her cat a week ago and
@@ -26,6 +26,16 @@ connects a cat with everyone who has [met it](/ideas/meeting-a-cat/), so it coul
    few streets away. "Is this the same cat?" becomes urgent and useful.
 4. **Send sightings privately** to the people searching, never onto a public map.
 5. **Celebrate the good news.** When a cat is found, everyone who looked gets to know.
+
+## A first step in the app
+
+The [early app](/app/) can now do a small part of this. You can mark a cat as missing and make a
+card to send to people yourself. When the cat is found, there's a card for that too, with both
+dates. Alerts and private sightings are still only ideas.
+
+{{< photo src="missing-card-example.jpg" alt="A card with a red banner saying Missing, a photo of Lucia, a white, black and orange cat, and the words: Missing since Dec 29, 2026. Last seen around Puerto Escondido. Seen her? Ana, 555 0100." caption="An example: Lucia isn't missing, and the contact is made up." >}}
+
+The card shows the neighbourhood, never the address. It has a phone number only if you type one.
 
 ## Strays go missing too
 
