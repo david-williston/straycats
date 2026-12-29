@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +12,8 @@ import '../../cats/domain/cat_traits.dart';
 import '../../cats/domain/encounter_details.dart';
 import '../../cats/domain/life_event.dart';
 import '../data/share_choices_repository.dart';
+import '../domain/announcement.dart';
+import 'announcement_text.dart';
 
 /// The size of the card image, in pixels.
 const shareCardSize = Size(1080, 1350);
@@ -36,8 +39,9 @@ class SharePhoto {
 
 /// What may go on a card, and nothing more: the photos, the person's name for
 /// the cat, its looks, when it was first met, the name of the neighbourhood it
-/// was last seen in (never a point or an area) and whether it was sterilised.
-/// No counts, no rankings.
+/// was last seen in (never a point or an area), whether it was sterilised,
+/// vaccinated or checked over, and what its story has to announce. No counts
+/// of sightings, no rankings.
 class ShareCardData {
   const ShareCardData({
     required this.name,
@@ -50,6 +54,7 @@ class ShareCardData {
     this.sterilised = false,
     this.vaccinated = false,
     this.checkedUp = false,
+    this.announcements = const [],
   });
 
   final String name;
@@ -68,13 +73,22 @@ class ShareCardData {
   final bool vaccinated;
   final bool checkedUp;
 
+  /// The announcements the card can be made into.
+  final List<Announcement> announcements;
+
   /// The words of the health and care row for [photo]; empty if there is
-  /// nothing to say.
-  List<String> healthOf(AppLocalizations l10n, SharePhoto photo) {
+  /// nothing to say. What [news] already announces is not said again.
+  List<String> healthOf(
+    AppLocalizations l10n,
+    SharePhoto photo, {
+    AnnouncementKind? news,
+  }) {
     final gender = sex?.name ?? 'other';
     return [
-      if (vaccinated) l10n.shareCardVaccinated(gender),
-      if (sterilised) lifeTypeName(l10n, LifeEventType.sterilised, sex: sex),
+      if (vaccinated && news != AnnouncementKind.vaccinated)
+        l10n.shareCardVaccinated(gender),
+      if (sterilised && news != AnnouncementKind.sterilised)
+        lifeTypeName(l10n, LifeEventType.sterilised, sex: sex),
       if (checkedUp) l10n.shareCardCheckedUp,
       for (final c in photo.conditions)
         // In the cat's gender on the card, which the app's label is not.
@@ -83,14 +97,29 @@ class ShareCardData {
     ];
   }
 
-  /// The details there is something to say about, for [photo].
-  Set<ShareDetail> available(AppLocalizations l10n, SharePhoto photo) => {
-    if (catLooksSummary(l10n, sex, hair, colour) != null)
-      ShareDetail.description,
-    if (knownSince != null) ShareDetail.knownSince,
-    if (neighbourhood != null) ShareDetail.neighbourhood,
-    if (healthOf(l10n, photo).isNotEmpty) ShareDetail.health,
-  };
+  /// The details there is something to say about, for [photo] on the card
+  /// that announces [news], or on the everyday card. A memory keeps to the
+  /// looks.
+  Set<ShareDetail> available(
+    AppLocalizations l10n,
+    SharePhoto photo, {
+    Announcement? news,
+  }) {
+    final memory = news?.kind == AnnouncementKind.memory;
+    final place = news?.kind == AnnouncementKind.missing
+        ? news!.place
+        : neighbourhood;
+    return {
+      if (catLooksSummary(l10n, sex, hair, colour) != null)
+        ShareDetail.description,
+      if (!memory) ...[
+        if (knownSince != null) ShareDetail.knownSince,
+        if (place != null) ShareDetail.neighbourhood,
+        if (healthOf(l10n, photo, news: news?.kind).isNotEmpty)
+          ShareDetail.health,
+      ],
+    };
+  }
 }
 
 const _cream = CatColors.lightBackground;
@@ -105,11 +134,29 @@ const _iconGap = 18.0;
 /// The width of a detail's words.
 final _textWidth = shareCardSize.width - 2 * _side - _iconSize - _iconGap;
 
+/// The height an announcement leaves to everything but the photo.
+final _newsRoom = shareCardSize.height * 0.6;
+
+/// The sizes of an announcement's words: the detail rows, the lines its
+/// health row gets, the first and other news lines, and the smallest the
+/// contact goes. Tried in order until the photo keeps its share of the card.
+const _newsFits = [
+  (rows: 40.0, health: 2, first: 46.0, other: 40.0, contact: 36.0),
+  (rows: 37.0, health: 2, first: 46.0, other: 40.0, contact: 36.0),
+  (rows: 34.0, health: 2, first: 46.0, other: 40.0, contact: 36.0),
+  (rows: 34.0, health: 1, first: 46.0, other: 40.0, contact: 34.0),
+  (rows: 31.0, health: 1, first: 42.0, other: 36.0, contact: 30.0),
+];
+
+/// The room for the words of the contact row, inside its border.
+final _contactWidth = shareCardSize.width - 2 * _side - 2 * 24 - 4 * 2;
+
 /// The shareable cat card, laid out at [shareCardSize] in the light site
 /// colours whatever the app's theme and text size, in the app's current
 /// language: the photo, filling all the height left over, the name, the
-/// ticked details, and where the card comes from. Draw it inside a
-/// `RepaintBoundary` to turn it into an image.
+/// ticked details, and where the card comes from. With [news] it is an
+/// announcement: the same card under a coloured banner, with the news above
+/// the details. Draw it inside a `RepaintBoundary` to turn it into an image.
 class ShareCard extends StatelessWidget {
   const ShareCard({
     super.key,
@@ -121,6 +168,8 @@ class ShareCard extends StatelessWidget {
     this.alignment = Alignment.center,
     this.zoom = 1,
     this.frame,
+    this.news,
+    this.contact = '',
   });
 
   final ShareCardData data;
@@ -142,6 +191,13 @@ class ShareCard extends StatelessWidget {
 
   /// Wraps the photo, given the size of its space on the card.
   final Widget Function(Size size, Widget child)? frame;
+
+  /// What the card announces; null for the everyday card.
+  final Announcement? news;
+
+  /// How to reach the person sharing; only on a missing cat's card, and no
+  /// row when empty.
+  final String contact;
 
   static TextStyle _style(double size, FontWeight weight, Color color) =>
       TextStyle(
@@ -172,22 +228,23 @@ class ShareCard extends StatelessWidget {
     return fits;
   }
 
-  /// [items] on two lines at most, dropping whole ones from the end if they
-  /// must.
-  static String _twoLines(
+  /// [items] on [lines] lines at most, dropping whole ones from the end if
+  /// they must.
+  static String _onLines(
     BuildContext context,
     List<String> items,
     TextStyle style,
+    int lines,
   ) {
     for (var n = items.length; n > 1; n--) {
       final text = '${items.take(n).join(', ')}${n < items.length ? ' …' : ''}';
-      if (_fits(context, text, style, _textWidth, 2)) return text;
+      if (_fits(context, text, style, _textWidth, lines)) return text;
     }
     return items.length > 1 ? '${items.first} …' : items.first;
   }
 
-  /// The name in handwriting, smaller if it is long.
-  Widget _name(BuildContext context, AppLocalizations l10n) {
+  /// The name in handwriting, [size] big, smaller if it is long.
+  Widget _name(BuildContext context, AppLocalizations l10n, double size) {
     final name = data.name.trim();
     if (name.isEmpty) {
       return Text(
@@ -199,12 +256,12 @@ class ShareCard extends StatelessWidget {
       );
     }
     var style = catNameStyle(lightTheme().colorScheme).copyWith(
-      fontSize: 110,
+      fontSize: size,
       color: _cream,
       height: 1.2,
       decoration: TextDecoration.none,
     );
-    while (style.fontSize! > 72 &&
+    while (style.fontSize! > size * 72 / 110 &&
         !_fits(context, name, style, shareCardSize.width - 2 * _side)) {
       style = style.copyWith(fontSize: style.fontSize! - 2);
     }
@@ -223,7 +280,14 @@ class ShareCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(icon, size: _iconSize, color: CatColors.lightAccent),
+            child: Icon(
+              icon,
+              size: _iconSize,
+              // Restrained in memory of a cat.
+              color: news?.kind == AnnouncementKind.memory
+                  ? CatColors.lightSecondary
+                  : CatColors.lightAccent,
+            ),
           ),
           const SizedBox(width: _iconGap),
           Expanded(
@@ -237,19 +301,28 @@ class ShareCard extends StatelessWidget {
         ],
       );
 
-  List<Widget> _rows(BuildContext context, AppLocalizations l10n) {
+  List<Widget> _rows(
+    BuildContext context,
+    AppLocalizations l10n, {
+    double size = 40,
+    int healthLines = 2,
+  }) {
     final locale = Localizations.localeOf(context).toString();
-    final shown = details.intersection(data.available(l10n, photo));
-    final style = _style(40, FontWeight.w600, CatColors.lightContent);
+    final shown = details.intersection(data.available(l10n, photo, news: news));
+    // A missing cat's last-seen place is one of the news lines instead.
+    if (news?.kind == AnnouncementKind.missing) {
+      shown.remove(ShareDetail.neighbourhood);
+    }
+    final style = _style(size, FontWeight.w600, CatColors.lightContent);
     var words = message.replaceAll(RegExp(r'\s+'), ' ').trim();
     var wordsStyle = _style(
-      40,
+      size,
       FontWeight.w600,
       CatColors.lightPrimary,
     ).copyWith(fontStyle: FontStyle.italic);
     if (words.isNotEmpty) {
       words = l10n.shareCardQuote(words);
-      while (wordsStyle.fontSize! > 34 &&
+      while (wordsStyle.fontSize! > math.min(34, size) &&
           !_fits(context, words, wordsStyle, _textWidth, 2)) {
         wordsStyle = wordsStyle.copyWith(fontSize: wordsStyle.fontSize! - 2);
       }
@@ -278,13 +351,158 @@ class ShareCard extends StatelessWidget {
       if (shown.contains(ShareDetail.health))
         _row(
           Icons.favorite_border,
-          _twoLines(context, data.healthOf(l10n, photo), style),
+          _onLines(
+            context,
+            data.healthOf(l10n, photo, news: news?.kind),
+            style,
+            healthLines,
+          ),
           style,
-          lines: 2,
+          lines: healthLines,
         ),
       if (words.isNotEmpty)
         _row(Icons.format_quote, words, wordsStyle, lines: 2),
     ];
+  }
+
+  static double _height(
+    BuildContext context,
+    String text,
+    TextStyle style,
+    double width, [
+    int? lines,
+  ]) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      locale: Localizations.localeOf(context),
+      maxLines: lines,
+    )..layout(maxWidth: width);
+    final height = painter.height;
+    painter.dispose();
+    return height;
+  }
+
+  /// The coloured band across the top: the headline, on one line.
+  (Widget, double) _banner(
+    BuildContext context,
+    AppLocalizations l10n,
+    Announcement news,
+  ) {
+    final (background, foreground) = bannerColors(news.kind);
+    final text = announcementHeadline(l10n, news.kind, data.sex);
+    final width = shareCardSize.width - 2 * _side;
+    var style = _style(92, FontWeight.w800, foreground);
+    while (style.fontSize! > 56 && !_fits(context, text, style, width)) {
+      style = style.copyWith(fontSize: style.fontSize! - 2);
+    }
+    const pad = 11.0;
+    return (
+      ColoredBox(
+        color: background,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side, vertical: pad),
+          child: Text(
+            text,
+            maxLines: 1,
+            textAlign: TextAlign.center,
+            style: style,
+          ),
+        ),
+      ),
+      _height(context, text, style, width, 1) + 2 * pad,
+    );
+  }
+
+  /// The announcement's main lines, the first the largest, and their height.
+  (List<Widget>, double) _newsLines(
+    BuildContext context,
+    AppLocalizations l10n,
+    Announcement news, {
+    required double first,
+    required double other,
+  }) {
+    final locale = Localizations.localeOf(context).toString();
+    final width = shareCardSize.width - 2 * _side;
+    final lines = announcementLines(
+      l10n,
+      locale,
+      news,
+      data.sex,
+      showPlace: details.contains(ShareDetail.neighbourhood),
+    );
+    final widgets = <Widget>[];
+    var height = 0.0;
+    for (var i = 0; i < lines.length; i++) {
+      var style = i == 0
+          ? _style(first, FontWeight.w800, CatColors.lightPrimary)
+          : _style(other, FontWeight.w600, CatColors.lightContent);
+      while (style.fontSize! > 36 &&
+          !_fits(context, lines[i], style, width, 2)) {
+        style = style.copyWith(fontSize: style.fontSize! - 2);
+      }
+      widgets.add(
+        Text(
+          lines[i],
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: style,
+        ),
+      );
+      height += _height(context, lines[i], style, width, 2);
+    }
+    return (widgets, height);
+  }
+
+  /// "Seen her? …", set apart so that it is not missed, and never cut off;
+  /// with its height.
+  (Widget, double)? _contactRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    double smallest,
+  ) {
+    final words = contact.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (news?.kind != AnnouncementKind.missing || words.isEmpty) return null;
+    final text = announcementContact(l10n, data.sex, words);
+    final (accent, _) = bannerColors(AnnouncementKind.missing);
+    var style = _style(44, FontWeight.w800, CatColors.lightPrimary);
+    while (style.fontSize! > smallest &&
+        !_fits(context, text, style, _contactWidth, 2)) {
+      style = style.copyWith(fontSize: style.fontSize! - 2);
+    }
+    const pad = 10.0;
+    return (
+      DecoratedBox(
+        key: const ValueKey('card-contact'),
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(accent.withValues(alpha: 0.08), _cream),
+          border: Border.all(color: accent, width: 4),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 28,
+            vertical: pad + 4,
+          ),
+          child: Text(text, textAlign: TextAlign.center, style: style),
+        ),
+      ),
+      _height(context, text, style, _contactWidth) + 2 * (pad + 4),
+    );
+  }
+
+  /// The height of rows as laid out: each as tall as its words or its icon.
+  double _rowsHeight(BuildContext context, List<Widget> rows) {
+    var height = 6.0 * (rows.length - 1);
+    for (final row in rows.cast<Row>()) {
+      final text = (row.children.last as Expanded).child as Text;
+      height += math.max(
+        _iconSize + 3,
+        _height(context, text.data!, text.style!, _textWidth, text.maxLines),
+      );
+    }
+    return height;
   }
 
   Widget _photo() => LayoutBuilder(
@@ -316,15 +534,39 @@ class ShareCard extends StatelessWidget {
     },
   );
 
-  Widget _footer(AppLocalizations l10n) => ColoredBox(
+  static const _smallIcon = 92.0;
+
+  static TextStyle _brandStyle(bool small) =>
+      _style(small ? 36 : 40, FontWeight.w800, _cream);
+
+  static TextStyle _missionStyle(bool small) =>
+      _style(small ? 29 : 32, FontWeight.w600, _cream);
+
+  double _smallFooterHeight(BuildContext context, AppLocalizations l10n) {
+    final width = shareCardSize.width - _side - 40 - _smallIcon - 28;
+    final words =
+        _height(context, l10n.shareCardBrand, _brandStyle(true), width) +
+        4 +
+        _height(context, l10n.shareCardMission, _missionStyle(true), width);
+    return math.max(_smallIcon, words) + 16 + 18;
+  }
+
+  /// Where the card comes from; [small] leaves an announcement more room.
+  Widget _footer(AppLocalizations l10n, {bool small = false}) => ColoredBox(
     color: CatColors.lightAccent,
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(_side, 22, 40, 24),
+      padding: small
+          ? const EdgeInsets.fromLTRB(_side, 16, 40, 18)
+          : const EdgeInsets.fromLTRB(_side, 22, 40, 24),
       child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(22),
-            child: Image.asset('assets/icon/icon.png', width: 108, height: 108),
+            child: Image.asset(
+              'assets/icon/icon.png',
+              width: small ? _smallIcon : 108,
+              height: small ? _smallIcon : 108,
+            ),
           ),
           const SizedBox(width: 28),
           Expanded(
@@ -332,16 +574,10 @@ class ShareCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.shareCardBrand,
-                  style: _style(40, FontWeight.w800, _cream),
-                ),
+                Text(l10n.shareCardBrand, style: _brandStyle(small)),
                 const SizedBox(height: 4),
                 // Never cut off: it takes the lines it needs.
-                Text(
-                  l10n.shareCardMission,
-                  style: _style(32, FontWeight.w600, _cream),
-                ),
+                Text(l10n.shareCardMission, style: _missionStyle(small)),
               ],
             ),
           ),
@@ -349,6 +585,109 @@ class ShareCard extends StatelessWidget {
       ),
     ),
   );
+
+  Widget _nameBand(
+    BuildContext context,
+    AppLocalizations l10n, {
+    double size = 110,
+  }) => ColoredBox(
+    color: _film,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(_side, 8, _side, 12),
+      child: _name(context, l10n, size),
+    ),
+  );
+
+  Widget _detailRows(List<Widget> rows) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (var i = 0; i < rows.length; i++) ...[
+        if (i > 0) const SizedBox(height: 6),
+        rows[i],
+      ],
+    ],
+  );
+
+  Widget _everyday(BuildContext context, AppLocalizations l10n) {
+    final rows = _rows(context, l10n);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: _photo()),
+        _nameBand(context, l10n),
+        if (rows.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(_side, 18, _side, 18),
+            child: _detailRows(rows),
+          ),
+        _footer(l10n),
+      ],
+    );
+  }
+
+  Widget _announcement(
+    BuildContext context,
+    AppLocalizations l10n,
+    Announcement news,
+  ) {
+    const nameSize = 84.0;
+    const gap = 10.0;
+    final (banner, bannerHeight) = _banner(context, l10n, news);
+    final fixed =
+        bannerHeight +
+        (nameSize * 1.2 + 20) +
+        _smallFooterHeight(context, l10n) +
+        2 * gap;
+    var lines = <Widget>[];
+    (Widget, double)? contactRow;
+    var rows = <Widget>[];
+    for (final fit in _newsFits) {
+      final double linesHeight;
+      (lines, linesHeight) = _newsLines(
+        context,
+        l10n,
+        news,
+        first: fit.first,
+        other: fit.other,
+      );
+      contactRow = _contactRow(context, l10n, fit.contact);
+      rows = _rows(context, l10n, size: fit.rows, healthLines: fit.health);
+      final height =
+          fixed +
+          linesHeight +
+          (contactRow == null ? 0 : gap + contactRow.$2) +
+          (rows.isEmpty ? 0 : gap + _rowsHeight(context, rows));
+      if (height <= _newsRoom) break;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        banner,
+        Expanded(child: _photo()),
+        _nameBand(context, l10n, size: nameSize),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side, vertical: gap),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...lines,
+              if (contactRow != null) ...[
+                const SizedBox(height: gap),
+                contactRow.$1,
+              ],
+              if (rows.isNotEmpty) ...[
+                const SizedBox(height: gap),
+                _detailRows(rows),
+              ],
+            ],
+          ),
+        ),
+        _footer(l10n, small: true),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -366,46 +705,9 @@ class ShareCard extends StatelessWidget {
             child: ColoredBox(
               color: _cream,
               child: Builder(
-                builder: (context) {
-                  final rows = _rows(context, l10n);
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(child: _photo()),
-                      ColoredBox(
-                        color: _film,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            _side,
-                            8,
-                            _side,
-                            12,
-                          ),
-                          child: _name(context, l10n),
-                        ),
-                      ),
-                      if (rows.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            _side,
-                            18,
-                            _side,
-                            18,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (var i = 0; i < rows.length; i++) ...[
-                                if (i > 0) const SizedBox(height: 6),
-                                rows[i],
-                              ],
-                            ],
-                          ),
-                        ),
-                      _footer(l10n),
-                    ],
-                  );
+                builder: (context) => switch (news) {
+                  null => _everyday(context, l10n),
+                  final news => _announcement(context, l10n, news),
                 },
               ),
             ),

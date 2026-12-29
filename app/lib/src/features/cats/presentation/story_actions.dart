@@ -34,8 +34,9 @@ const _typesInOrder = [
 /// "Add to {name}'s story": the six choices, then the date dialog. A
 /// once-only type that is already in the story says so, and its dialog opens
 /// on changing that entry's date, with "Add another anyway" to add a second.
-/// Nothing is ever refused.
-Future<void> addToStory(
+/// Nothing is ever refused. Returns the entry that was added; null when none
+/// was (cancelled, or an existing one changed).
+Future<LifeEvent?> addToStory(
   BuildContext context,
   WidgetRef ref,
   Cat cat, {
@@ -97,7 +98,7 @@ Future<void> addToStory(
           ),
         ),
       );
-  if (chosen == null || !context.mounted) return;
+  if (chosen == null || !context.mounted) return null;
   final existing = chosen.onceOnly ? cat.life.latestOf(chosen) : null;
   final input = await showDialog<LifeEventInput>(
     context: context,
@@ -108,14 +109,14 @@ Future<void> addToStory(
       offerAnother: existing != null,
     ),
   );
-  if (input == null) return;
+  if (input == null) return null;
   final controller = ref.read(catsControllerProvider.notifier);
   final replaces = input.replaces;
   if (replaces != null) {
     controller.updateEvent(cat.id, replaces, input.on, note: input.note);
-    return;
+    return null;
   }
-  controller.addEvent(
+  final added = controller.addEvent(
     cat.id,
     chosen,
     input.on,
@@ -128,6 +129,7 @@ Future<void> addToStory(
       builder: (context) => FoundCelebration(name: cat.name),
     );
   }
+  return added;
 }
 
 /// Tapping an entry of the story: Edit or Delete (delete asks once).

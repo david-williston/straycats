@@ -13,6 +13,7 @@ import '../../../localization/encounter_labels.dart';
 import '../../../theme/app_theme.dart';
 import '../../places/domain/place.dart';
 import '../../places/presentation/place_map.dart';
+import '../../share/domain/announcement.dart';
 import '../../share/presentation/share_card.dart';
 import '../../share/presentation/share_card_page.dart';
 import '../domain/cat.dart';
@@ -65,6 +66,10 @@ class _CatCardState extends ConsumerState<CatCard> {
 
   /// The encounter marked in the story, if any.
   String? _marked;
+
+  /// What the share card could say as of the last build; null when there is
+  /// no photo here.
+  ShareCardData? _shareable;
 
   static const _margin = 16.0;
   static const _storyCardWidth = 176.0;
@@ -223,9 +228,9 @@ class _CatCardState extends ConsumerState<CatCard> {
 
   /// What may go on the share card: the photos that are here to put on it,
   /// newest first, the looks, when the cat was first met, the latest
-  /// neighbourhood by name only, and whether the story says it was
-  /// sterilised, vaccinated or checked over. No notes, no dates of those and
-  /// no places beyond that name. Null when there is no photo here.
+  /// neighbourhood by name only, whether the story says it was sterilised,
+  /// vaccinated or checked over, and what it has to announce. No notes and no
+  /// places beyond that name. Null when there is no photo here.
   ShareCardData? _shareData(Cat cat) {
     final history = cat.history;
     final photos = [
@@ -258,16 +263,67 @@ class _CatCardState extends ConsumerState<CatCard> {
       sterilised: past.any((e) => e.type == LifeEventType.sterilised),
       vaccinated: had(HealthKind.vaccination),
       checkedUp: had(HealthKind.checkup),
+      announcements: announcementsFor(cat, now: now),
     );
   }
 
-  /// Opens the share screen on the photo in the middle of the strip.
-  void _share(ShareCardData data) {
+  /// Opens the share screen on the photo in the middle of the strip, on the
+  /// announcement [occasion] if it is asked for.
+  void _share(ShareCardData data, {AnnouncementKind? occasion}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ShareCardPage(data: data, initialPhoto: _shown.id),
+        builder: (_) => ShareCardPage(
+          data: data,
+          initialPhoto: _shown.id,
+          occasion: occasion,
+        ),
       ),
     );
+  }
+
+  /// After [event] was added to the story of [cat]: if it is news that can go
+  /// on a card, offers to share it. It never shares by itself.
+  void _offerToShare(Cat cat, LifeEvent event) {
+    if (!mounted || _shareable == null) return;
+    final kind = switch (event.type) {
+      LifeEventType.missing => AnnouncementKind.missing,
+      LifeEventType.found => AnnouncementKind.found,
+      LifeEventType.sterilised => AnnouncementKind.sterilised,
+      LifeEventType.health when event.kind == HealthKind.vaccination =>
+        AnnouncementKind.vaccinated,
+      _ => null,
+    };
+    if (kind == null) return;
+    final after = cat.copyWith(
+      events: [...cat.events.where((e) => e.id != event.id), event],
+    );
+    // Not when the card would announce some other entry, or none.
+    final offered = announcementsFor(after)
+        .any((a) => a.kind == kind && a.event.id == event.id);
+    if (!offered) return;
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.storyAdded),
+          // Goes by itself, so it does not stay over the page.
+          persist: false,
+          duration: const Duration(seconds: 8),
+          action: SnackBarAction(
+            label: l10n.storyShareNews,
+            onPressed: () {
+              final data = _shareable;
+              if (mounted && data != null) _share(data, occasion: kind);
+            },
+          ),
+        ),
+      );
+  }
+
+  Future<void> _addToStory(Cat cat) async {
+    final event = await addToStory(context, ref, cat);
+    if (event != null) _offerToShare(cat, event);
   }
 
   /// The entries of the story, newest first: encounters (by [index] into
@@ -483,20 +539,20 @@ class _CatCardState extends ConsumerState<CatCard> {
       }
     }
     final story = _story(cat, history);
+    // Only your own cats: an admin's read-only view never shares.
+    _shareable = widget.readOnly ? null : _shareData(cat);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: catNameBarHeight,
         centerTitle: true,
         title: CatNameTitle(cat: cat, readOnly: widget.readOnly),
         actions: [
-          // Only your own cats: an admin's read-only view never shares.
-          if (!widget.readOnly)
-            if (_shareData(cat) case final data?)
-              IconButton(
-                icon: const Icon(Icons.ios_share),
-                tooltip: l10n.shareCard,
-                onPressed: () => _share(data),
-              ),
+          if (_shareable case final data?)
+            IconButton(
+              icon: const Icon(Icons.ios_share),
+              tooltip: l10n.shareCard,
+              onPressed: () => _share(data),
+            ),
         ],
       ),
       // The page has no text fields: a keyboard over a sheet leaves it be.
@@ -506,7 +562,7 @@ class _CatCardState extends ConsumerState<CatCard> {
           ? null
           : CatHeadButton(
               label: l10n.storyAdd,
-              onPressed: () => addToStory(context, ref, cat),
+              onPressed: () => _addToStory(cat),
             ),
       body: SafeArea(
         top: false,
@@ -532,7 +588,11 @@ class _CatCardState extends ConsumerState<CatCard> {
                     ),
                   ),
                 CatInfoCards(cat: cat, readOnly: widget.readOnly),
-                StorySection(cat: cat, readOnly: widget.readOnly),
+                StorySection(
+                  cat: cat,
+                  readOnly: widget.readOnly,
+                  onAdded: (event) => _offerToShare(cat, event),
+                ),
                 _storyRow([
                   for (final item in story)
                     _storyCard(cat, item, theme, l10n, locale),

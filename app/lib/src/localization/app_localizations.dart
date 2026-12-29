@@ -1306,6 +1306,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vet, medicine, anything worth remembering'**
   String get storyHealthNoteHint;
+
+  /// Share screen choice: the usual card, announcing nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday card'**
+  String get occasionEveryday;
+
+  /// Share screen choice: announce that the cat is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get occasionMissing;
+
+  /// Share screen choice: announce that the cat was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get occasionFound;
+
+  /// Share screen choice: announce the cat's birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get occasionBirthday;
+
+  /// Share screen choice: announce a vaccination.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccinated'**
+  String get occasionVaccinated;
+
+  /// Headline of a missing cat share card. sex is male, female or other.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{MISSING}}'**
+  String announceMissing(String sex);
+
+  /// Headline of the share card for a cat that was found.
+  ///
+  /// In en, this message translates to:
+  /// **'FOUND!'**
+  String get announceFound;
+
+  /// Headline of the birthday share card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday!'**
+  String get announceBirthday;
+
+  /// Headline and choice name of the card for a cat that has passed away. Gentle, no exclamation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'In loving memory'**
+  String get announceMemory;
+
+  /// First half of the found card line. kind is day, month, year or around.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, day{Missing {date}} month{Missing {date}} year{Missing in {date}} around{Missing around {date}} other{Missing {date}}}'**
+  String announceWentMissing(String kind, String date);
+
+  /// Second half of the found card line.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, day{found {date}} month{found in {date}} year{found in {date}} around{found around {date}} other{found {date}}}'**
+  String announceThenFound(String kind, String date);
+
+  /// The found card line: when the cat went missing and when it was found.
+  ///
+  /// In en, this message translates to:
+  /// **'{missing},\n{found}'**
+  String announceFoundBoth(String missing, String found);
+
+  /// On the found card: how long the cat was missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Home again the same day} =1{Home again after 1 day} other{Home again after {count} days}}'**
+  String announceHomeAfter(int count);
+
+  /// Birthday card, on the day. count is the age.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year old today} other{{count} years old today}}'**
+  String announceYearsToday(int count);
+
+  /// Birthday card, before the day. count is the age, date is formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns {count} on {date}'**
+  String announceTurns(int count, String date);
+
+  /// Birthday card, after the day. count is the age, date is formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned {count} on {date}'**
+  String announceTurned(int count, String date);
+
+  /// The word that starts the vaccination card line, by sex.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{Vaccinated}}'**
+  String announceVaccinatedWord(String sex);
+
+  /// Vaccination card line. word is announceVaccinatedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, day{{word} {date}} month{{word} in {date}} year{{word} in {date}} around{{word} around {date}} other{{word} {date}}}'**
+  String announceVaccinatedOn(String kind, String date, String word);
+
+  /// Memory card: since when the cat was known. date is a month and year.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{Known and loved since {date}}}'**
+  String announceLovedSince(String sex, String date);
+
+  /// Missing card row with how to reach the person sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{Seen him? {contact}} female{Seen her? {contact}} other{Seen this cat? {contact}}}'**
+  String announceSeen(String sex, String contact);
+
+  /// Label of the text field on the missing card for a phone number, name or the like.
+  ///
+  /// In en, this message translates to:
+  /// **'How to reach you'**
+  String get shareContactLabel;
+
+  /// Helper text under the contact field.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who sees the card will see this'**
+  String get shareContactHelp;
+
+  /// Stands for the name in a share message about a cat with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{A cat}}'**
+  String shareNewsSubject(String sex);
+
+  /// Message shared with a missing cat card. name is the cat name or shareNewsSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{{name} is missing. Please look out for him.} female{{name} is missing. Please look out for her.} other{{name} is missing. Please look out for this cat.}}'**
+  String shareNewsMissing(String name, String sex);
+
+  /// Message shared with a found card.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is home again!'**
+  String shareNewsFound(String name);
+
+  /// Message shared with a birthday card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}!'**
+  String shareNewsBirthday(String name);
+
+  /// Birthday message for a cat with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday to a very special cat!'**
+  String get shareNewsBirthdayNoName;
+
+  /// Message shared with a sterilisation card.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{{name} has been neutered.} female{{name} has been spayed.} other{{name} has been sterilised.}}'**
+  String shareNewsSterilised(String name, String sex);
+
+  /// Message shared with a vaccination card.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{{name} has been vaccinated.}}'**
+  String shareNewsVaccinated(String name, String sex);
+
+  /// Message shared with the card for a cat that has passed away.
+  ///
+  /// In en, this message translates to:
+  /// **'In loving memory of {name}.'**
+  String shareNewsMemory(String name);
+
+  /// The same for a cat with no name.
+  ///
+  /// In en, this message translates to:
+  /// **'In loving memory of a much-loved cat.'**
+  String get shareNewsMemoryNoName;
+
+  /// Ends every announcement share message.
+  ///
+  /// In en, this message translates to:
+  /// **'StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love'**
+  String get shareNewsTail;
+
+  /// Snack bar after adding an entry that can be announced.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the story'**
+  String get storyAdded;
+
+  /// Snack bar action that opens the share screen on the announcement.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this news'**
+  String get storyShareNews;
 }
 
 class _AppLocalizationsDelegate

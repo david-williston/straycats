@@ -763,4 +763,203 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyHealthNoteHint => 'Vet, medicine, anything worth remembering';
+
+  @override
+  String get occasionEveryday => 'Everyday card';
+
+  @override
+  String get occasionMissing => 'Missing';
+
+  @override
+  String get occasionFound => 'Found';
+
+  @override
+  String get occasionBirthday => 'Birthday';
+
+  @override
+  String get occasionVaccinated => 'Vaccinated';
+
+  @override
+  String announceMissing(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'other': 'MISSING'});
+    return '$_temp0';
+  }
+
+  @override
+  String get announceFound => 'FOUND!';
+
+  @override
+  String get announceBirthday => 'Happy birthday!';
+
+  @override
+  String get announceMemory => 'In loving memory';
+
+  @override
+  String announceWentMissing(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'Missing $date',
+      'month': 'Missing $date',
+      'year': 'Missing in $date',
+      'around': 'Missing around $date',
+      'other': 'Missing $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceThenFound(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'found $date',
+      'month': 'found in $date',
+      'year': 'found in $date',
+      'around': 'found around $date',
+      'other': 'found $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceFoundBoth(String missing, String found) {
+    return '$missing,\n$found';
+  }
+
+  @override
+  String announceHomeAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Home again after $count days',
+      one: 'Home again after 1 day',
+      zero: 'Home again the same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceYearsToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years old today',
+      one: '1 year old today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceTurns(int count, String date) {
+    return 'Turns $count on $date';
+  }
+
+  @override
+  String announceTurned(int count, String date) {
+    return 'Turned $count on $date';
+  }
+
+  @override
+  String announceVaccinatedWord(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'other': 'Vaccinated'});
+    return '$_temp0';
+  }
+
+  @override
+  String announceVaccinatedOn(String kind, String date, String word) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': '$word $date',
+      'month': '$word in $date',
+      'year': '$word in $date',
+      'around': '$word around $date',
+      'other': '$word $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceLovedSince(String sex, String date) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'other': 'Known and loved since $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceSeen(String sex, String contact) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Seen him? $contact',
+      'female': 'Seen her? $contact',
+      'other': 'Seen this cat? $contact',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shareContactLabel => 'How to reach you';
+
+  @override
+  String get shareContactHelp => 'Anyone who sees the card will see this';
+
+  @override
+  String shareNewsSubject(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'other': 'A cat'});
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsMissing(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '$name is missing. Please look out for him.',
+      'female': '$name is missing. Please look out for her.',
+      'other': '$name is missing. Please look out for this cat.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsFound(String name) {
+    return '$name is home again!';
+  }
+
+  @override
+  String shareNewsBirthday(String name) {
+    return 'Happy birthday, $name!';
+  }
+
+  @override
+  String get shareNewsBirthdayNoName => 'Happy birthday to a very special cat!';
+
+  @override
+  String shareNewsSterilised(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '$name has been neutered.',
+      'female': '$name has been spayed.',
+      'other': '$name has been sterilised.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsVaccinated(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'other': '$name has been vaccinated.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsMemory(String name) {
+    return 'In loving memory of $name.';
+  }
+
+  @override
+  String get shareNewsMemoryNoName => 'In loving memory of a much-loved cat.';
+
+  @override
+  String get shareNewsTail =>
+      'StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love';
+
+  @override
+  String get storyAdded => 'Added to the story';
+
+  @override
+  String get storyShareNews => 'Share this news';
 }

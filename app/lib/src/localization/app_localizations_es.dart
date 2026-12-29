@@ -776,4 +776,231 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get storyHealthNoteHint =>
       'Veterinario, medicina, cualquier cosa que valga la pena recordar';
+
+  @override
+  String get occasionEveryday => 'Tarjeta de siempre';
+
+  @override
+  String get occasionMissing => 'Se perdió';
+
+  @override
+  String get occasionFound => 'Apareció';
+
+  @override
+  String get occasionBirthday => 'Cumpleaños';
+
+  @override
+  String get occasionVaccinated => 'Vacunación';
+
+  @override
+  String announceMissing(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'PERDIDO',
+      'female': 'PERDIDA',
+      'other': 'SE BUSCA',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get announceFound => '¡APARECIÓ!';
+
+  @override
+  String get announceBirthday => '¡Feliz cumpleaños!';
+
+  @override
+  String get announceMemory => 'En memoria';
+
+  @override
+  String announceWentMissing(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'Se perdió el $date',
+      'month': 'Se perdió en $date',
+      'year': 'Se perdió en $date',
+      'around': 'Se perdió alrededor de $date',
+      'other': 'Se perdió el $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceThenFound(String kind, String date) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': 'apareció el $date',
+      'month': 'apareció en $date',
+      'year': 'apareció en $date',
+      'around': 'apareció alrededor de $date',
+      'other': 'apareció el $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceFoundBoth(String missing, String found) {
+    return '$missing,\n$found';
+  }
+
+  @override
+  String announceHomeAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'De vuelta en casa después de $count días',
+      one: 'De vuelta en casa después de 1 día',
+      zero: 'De vuelta en casa el mismo día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceYearsToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hoy cumple $count años',
+      one: 'Hoy cumple 1 año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceTurns(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cumple $count años el $date',
+      one: 'Cumple 1 año el $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceTurned(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cumplió $count años el $date',
+      one: 'Cumplió 1 año el $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String announceVaccinatedWord(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Vacunado',
+      'female': 'Vacunada',
+      'other': 'Vacunación',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceVaccinatedOn(String kind, String date, String word) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'day': '$word el $date',
+      'month': '$word en $date',
+      'year': '$word en $date',
+      'around': '$word alrededor de $date',
+      'other': '$word el $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceLovedSince(String sex, String date) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Conocido y querido desde $date',
+      'female': 'Conocida y querida desde $date',
+      'other': 'Parte de nuestra vida desde $date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String announceSeen(String sex, String contact) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '¿Lo has visto? $contact',
+      'female': '¿La has visto? $contact',
+      'other': '¿Has visto a este gato? $contact',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shareContactLabel => 'Cómo contactarte';
+
+  @override
+  String get shareContactHelp => 'Lo verá quien vea la tarjeta';
+
+  @override
+  String shareNewsSubject(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'female': 'Una gata',
+      'other': 'Un gato',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsMissing(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '$name se ha perdido. Si lo ves, avisa, por favor.',
+      'female': '$name se ha perdido. Si la ves, avisa, por favor.',
+      'other': '$name se ha perdido. Ayuda a buscar, por favor.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsFound(String name) {
+    return '¡$name ya está en casa!';
+  }
+
+  @override
+  String shareNewsBirthday(String name) {
+    return '¡Feliz cumpleaños, $name!';
+  }
+
+  @override
+  String get shareNewsBirthdayNoName =>
+      '¡Feliz cumpleaños a un gato muy especial!';
+
+  @override
+  String shareNewsSterilised(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '$name ya está castrado.',
+      'female': '$name ya está esterilizada.',
+      'other': '$name ya ha pasado por la esterilización.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsVaccinated(String name, String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': '$name ya está vacunado.',
+      'female': '$name ya está vacunada.',
+      'other': '$name ya tiene sus vacunas.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String shareNewsMemory(String name) {
+    return 'En memoria de $name.';
+  }
+
+  @override
+  String get shareNewsMemoryNoName => 'En memoria de un gato muy querido.';
+
+  @override
+  String get shareNewsTail =>
+      'StrayCats: para que cuidar gatos sea más fácil, compartiendo sus historias. https://straycats.love/es/';
+
+  @override
+  String get storyAdded => 'Añadido a su historia';
+
+  @override
+  String get storyShareNews => 'Compartir la noticia';
 }

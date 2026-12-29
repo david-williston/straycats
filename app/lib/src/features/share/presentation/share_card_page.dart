@@ -13,6 +13,8 @@ import '../../../theme/app_theme.dart';
 import '../data/card_image.dart';
 import '../data/card_sharer.dart';
 import '../data/share_choices_repository.dart';
+import '../domain/announcement.dart';
+import 'announcement_text.dart';
 import 'photo_framing.dart';
 import 'share_card.dart';
 
@@ -21,6 +23,16 @@ const photoPatience = Duration(seconds: 10);
 
 /// The longest message that can be put on a card.
 const maxShareMessageLength = 100;
+
+/// The longest "how to reach you" on a missing cat's card.
+const maxContactLength = 60;
+
+/// What is ticked on an announcement until the person says otherwise. A
+/// missing cat also says where it was last seen.
+Set<ShareDetail> _newsDetails(AnnouncementKind kind) => {
+  ShareDetail.description,
+  if (kind == AnnouncementKind.missing) ShareDetail.neighbourhood,
+};
 
 /// The photo as decoded for the card: big enough to cover its width, and no
 /// bigger than it has to be.
@@ -40,14 +52,15 @@ ImageProvider _decodedLarge(SharePhoto photo) => ResizeImage(
   policy: ResizeImagePolicy.fit,
 );
 
-/// A preview of the cat's card, what to put on it, and a Share button. The
-/// card is drawn here, made into an image on the device, and handed to the
-/// share sheet; it is never uploaded.
+/// A preview of the cat's card, what it announces, what to put on it, and a
+/// Share button. The card is drawn here, made into an image on the device,
+/// and handed to the share sheet; it is never uploaded.
 class ShareCardPage extends ConsumerStatefulWidget {
   const ShareCardPage({
     super.key,
     required this.data,
     this.initialPhoto,
+    this.occasion,
     this.image,
     this.largeImage,
     this.render,
@@ -57,6 +70,10 @@ class ShareCardPage extends ConsumerStatefulWidget {
 
   /// The encounter whose photo is on the card at first; the newest if null.
   final String? initialPhoto;
+
+  /// The announcement to open on. If null, or not one the card can make,
+  /// what is happening now (missing, just found), else the everyday card.
+  final AnnouncementKind? occasion;
 
   /// For tests; defaults to the photo's file.
   final ImageProvider Function(SharePhoto)? image;
@@ -79,6 +96,17 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
   final _messageFocus = FocusNode();
   final _fieldKey = GlobalKey();
   final _photoKey = GlobalKey();
+  final _contact = TextEditingController();
+  final _contactFocus = FocusNode();
+  final _contactKey = GlobalKey();
+  final _chosenChip = GlobalKey();
+
+  /// What the card announces; null for the everyday card.
+  Announcement? _news;
+
+  /// The ticks of each announcement, for as long as the screen is open. Only
+  /// the everyday card's are remembered.
+  final _newsTicks = <AnnouncementKind, Set<ShareDetail>>{};
 
   late SharePhoto _photo;
 
@@ -123,14 +151,22 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
       (p) => p.id == widget.initialPhoto,
       orElse: () => widget.data.photos.first,
     );
+    final offered = widget.data.announcements;
+    _news =
+        offered.where((a) => a.kind == widget.occasion).firstOrNull ??
+        offered.where((a) => a.current).firstOrNull;
     _messageFocus.addListener(() => setState(() {}));
+    _contactFocus.addListener(() => setState(() {}));
     unawaited(_loadChoices());
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final thumb = _chosenThumb.currentContext;
-      if (mounted && thumb != null) {
-        // Only the row of thumbnails moves, not the page.
-        Scrollable.of(thumb).position
-            .ensureVisible(thumb.findRenderObject()!, alignment: 0.5);
+      if (!mounted) return;
+      // Only the rows of choices and thumbnails move, not the page.
+      for (final key in [_chosenChip, _chosenThumb]) {
+        final chosen = key.currentContext;
+        if (chosen != null) {
+          Scrollable.of(chosen).position
+              .ensureVisible(chosen.findRenderObject()!, alignment: 0.5);
+        }
       }
     });
   }
@@ -262,6 +298,8 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
     _release();
     _message.dispose();
     _messageFocus.dispose();
+    _contact.dispose();
+    _contactFocus.dispose();
     super.dispose();
   }
 
@@ -274,6 +312,26 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
       _pinching = false;
     });
   }
+
+  /// Makes the card announce [news]. The photo, its framing and the words
+  /// typed stay.
+  void _announce(Announcement? news) {
+    FocusScope.of(context).unfocus();
+    setState(() => _news = news);
+    // The photo's space may have grown past the pixels it has.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _zoom > 1) _sharpen();
+    });
+  }
+
+  /// The ticks of the card being made.
+  Set<ShareDetail> get _ticks => switch (_news) {
+    null => _details,
+    final news => _newsTicks.putIfAbsent(
+      news.kind,
+      () => _newsDetails(news.kind),
+    ),
+  };
 
   /// Takes up the ticks of last time. The card works without them.
   Future<void> _loadChoices() async {
@@ -292,6 +350,10 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
   }
 
   Future<void> _tick(ShareDetail detail, bool on) async {
+    if (_news != null) {
+      setState(() => on ? _ticks.add(detail) : _ticks.remove(detail));
+      return;
+    }
     setState(() {
       _touched.add(detail);
       on ? _details.add(detail) : _details.remove(detail);
@@ -321,9 +383,14 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
           _boundary.currentContext!.findRenderObject()!
               as RenderRepaintBoundary;
       final png = await (widget.render ?? renderCardPng)(boundary);
+      final news = _news;
       await sharer.share(
         png,
-        text: name.isEmpty ? l10n.shareMessageNoName : l10n.shareMessage(name),
+        text: news != null
+            ? announcementMessage(l10n, news.kind, name, widget.data.sex)
+            : name.isEmpty
+            ? l10n.shareMessageNoName
+            : l10n.shareMessage(name),
       );
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
@@ -382,7 +449,9 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
               data: widget.data,
               photo: _photo,
               image: _image,
-              details: _details,
+              details: _ticks,
+              news: _news,
+              contact: _contact.text,
               message: _withMessage ? _message.text : '',
               alignment: _alignment,
               zoom: _zoom,
@@ -450,6 +519,61 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
     );
   }
 
+  /// The everyday card and what else there is to announce, on one line.
+  Widget _occasions(AppLocalizations l10n) {
+    Widget chip(Announcement? news) {
+      final selected = news?.kind == _news?.kind;
+      return Padding(
+        key: selected ? _chosenChip : null,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: ChoiceChip(
+          key: ValueKey('occasion-${news?.kind.name ?? 'everyday'}'),
+          label: Text(
+            news == null
+                ? l10n.occasionEveryday
+                : occasionName(l10n, news.kind, widget.data.sex),
+          ),
+          selected: selected,
+          onSelected: (_) => _announce(news),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        children: [
+          chip(null),
+          for (final news in widget.data.announcements) chip(news),
+        ],
+      ),
+    );
+  }
+
+  Widget _contactField(AppLocalizations l10n) => Padding(
+    key: _contactKey,
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+    child: TextField(
+      key: const ValueKey('contact-field'),
+      controller: _contact,
+      focusNode: _contactFocus,
+      maxLength: maxContactLength,
+      keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.done,
+      autocorrect: false,
+      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
+      decoration: InputDecoration(
+        isDense: true,
+        labelText: l10n.shareContactLabel,
+        helperText: l10n.shareContactHelp,
+        // Shown once there is something to count.
+        counterText: _contact.text.isEmpty ? '' : null,
+      ),
+      onChanged: (_) => setState(() {}),
+    ),
+  );
+
   Widget _check(String label, bool value, ValueChanged<bool> onChanged) =>
       CheckboxListTile(
         key: ValueKey(label),
@@ -485,27 +609,35 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final media = MediaQuery.of(context);
-    // While the message is typed, only the card and the field, so that both
-    // fit above the keyboard.
-    final typing = _messageFocus.hasFocus && media.viewInsets.bottom > 0;
+    // While the message or the contact is typed, only the card and the
+    // fields, so that they fit above the keyboard.
+    final keyboard = media.viewInsets.bottom > 0;
+    final typingMessage = _messageFocus.hasFocus && keyboard;
+    final typingContact = _contactFocus.hasFocus && keyboard;
+    final typing = typingMessage || typingContact;
+    final missing = _news?.kind == AnnouncementKind.missing;
     if (typing && !_wasTyping) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        final field = _fieldKey.currentContext;
+        final field =
+            (_contactFocus.hasFocus ? _contactKey : _fieldKey).currentContext;
         if (mounted && field != null) {
           Scrollable.ensureVisible(field, alignment: 1);
         }
       });
     }
     _wasTyping = typing;
-    final available = widget.data.available(l10n, _photo);
+    final available = widget.data.available(l10n, _photo, news: _news);
+    final ticks = _ticks;
     // From the whole screen, so that it keeps its size under the keyboard,
     // and small enough for everything under it to show as well.
+    // A missing cat's card has a field under it, which wants some of that.
     final previewHeight = math.max(
       220.0,
       math.min(
-        (media.size.height - media.padding.vertical) * 0.37,
-        (media.size.width - 32) / shareCardSize.aspectRatio,
-      ),
+            (media.size.height - media.padding.vertical) * 0.37,
+            (media.size.width - 32) / shareCardSize.aspectRatio,
+          ) -
+          (missing ? 80 : 0),
     );
     final share = Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -554,6 +686,8 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (!typing && widget.data.announcements.isNotEmpty)
+                        _occasions(l10n),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                         child: SizedBox(
@@ -573,12 +707,15 @@ class _ShareCardPageState extends ConsumerState<ShareCardPage> {
                           const SizedBox(height: 8),
                           _thumbnails(l10n),
                         ],
+                      ],
+                      if (missing && !typingMessage) _contactField(l10n),
+                      if (!typing) ...[
                         const SizedBox(height: 4),
                         for (final d in ShareDetail.values)
                           if (available.contains(d))
                             _check(
                               labels[d]!,
-                              _details.contains(d),
+                              ticks.contains(d),
                               (on) => _tick(d, on),
                             ),
                         _check(

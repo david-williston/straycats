@@ -80,7 +80,8 @@ ColorScheme _scheme({
     surfaceContainerHighest: tertiary,
     inverseSurface: primaryText,
     onInverseSurface: background,
-    inversePrimary: accent,
+    // On the inverse surface (a snack bar), so the other theme's accent.
+    inversePrimary: dark ? CatColors.lightAccent : CatColors.darkAccent,
     surfaceTint: Colors.transparent,
     shadow: Colors.black,
     scrim: Colors.black,

@@ -20,10 +20,18 @@ import 'story_actions.dart';
 /// offer. Notices that ask something are hidden when [readOnly], as for an
 /// admin, and so is the heading when there is no story at all.
 class StorySection extends StatelessWidget {
-  const StorySection({super.key, required this.cat, this.readOnly = false});
+  const StorySection({
+    super.key,
+    required this.cat,
+    this.readOnly = false,
+    this.onAdded,
+  });
 
   final Cat cat;
   final bool readOnly;
+
+  /// Told of an entry added from a notice: a cat seen again, an ear tip.
+  final ValueChanged<LifeEvent>? onAdded;
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +52,8 @@ class StorySection extends StatelessWidget {
           ),
           if (life.conflicts.isNotEmpty) ConflictNotice(life: life),
           if (!readOnly && life.nudge != null)
-            _NudgeFound(cat: cat, seen: life.nudge!),
-          if (!readOnly) _EarTipOffer(cat: cat),
+            _NudgeFound(cat: cat, seen: life.nudge!, onAdded: onAdded),
+          if (!readOnly) _EarTipOffer(cat: cat, onAdded: onAdded),
         ],
       ),
     );
@@ -111,10 +119,11 @@ class ConflictNotice extends StatelessWidget {
 /// After a sighting of a cat recorded as missing: one tap records it as found
 /// on the date it was seen. Never automatic.
 class _NudgeFound extends ConsumerWidget {
-  const _NudgeFound({required this.cat, required this.seen});
+  const _NudgeFound({required this.cat, required this.seen, this.onAdded});
 
   final Cat cat;
   final DateTime seen;
+  final ValueChanged<LifeEvent>? onAdded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -125,18 +134,20 @@ class _NudgeFound extends ConsumerWidget {
       child: TextButton.icon(
         icon: const Icon(Icons.visibility_outlined),
         label: Text(l10n.storyNudgeFound(DateFormat.MMMd(locale).format(seen))),
-        onPressed: () {
-          ref
+        onPressed: () async {
+          final added = ref
               .read(catsControllerProvider.notifier)
               .addEvent(
                 cat.id,
                 LifeEventType.found,
                 PartialDate.fromDate(seen, DatePrecision.day),
               );
-          showDialog<void>(
+          await showDialog<void>(
             context: context,
             builder: (_) => FoundCelebration(name: cat.name),
           );
+          final event = await added;
+          if (event != null) onAdded?.call(event);
         },
       ),
     );
@@ -147,9 +158,10 @@ class _NudgeFound extends ConsumerWidget {
 /// an encounter says its ear is tipped and the story has no sterilisation.
 /// Adding opens the usual dialog; nothing is created by itself.
 class _EarTipOffer extends ConsumerWidget {
-  const _EarTipOffer({required this.cat});
+  const _EarTipOffer({required this.cat, this.onAdded});
 
   final Cat cat;
+  final ValueChanged<LifeEvent>? onAdded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -200,9 +212,15 @@ class _EarTipOffer extends ConsumerWidget {
                 child: Text(l10n.storyEarTipNotNow),
               ),
               FilledButton.tonal(
-                onPressed: () {
+                onPressed: () async {
                   notifier.answer(cat.id);
-                  addToStory(context, ref, cat, type: LifeEventType.sterilised);
+                  final event = await addToStory(
+                    context,
+                    ref,
+                    cat,
+                    type: LifeEventType.sterilised,
+                  );
+                  if (event != null) onAdded?.call(event);
                 },
                 child: Text(l10n.storyEarTipAdd),
               ),
