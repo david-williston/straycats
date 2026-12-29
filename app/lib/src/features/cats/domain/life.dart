@@ -74,12 +74,19 @@ const foundBadgeDays = 30;
 
 DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 
+/// By start of the date, ties by creation. An entry with no creation time was
+/// only just added and the server has not dated it yet (offline, that can
+/// take a while), so it is the newest: a cat found the day it went missing is
+/// found.
 int _byDate(LifeEvent a, LifeEvent b) {
   final byStart = a.on.start.compareTo(b.on.start);
   if (byStart != 0) return byStart;
-  return (a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0)).compareTo(
-    b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0),
-  );
+  return switch ((a.createdAt, b.createdAt)) {
+    (null, null) => 0,
+    (null, _) => 1,
+    (_, null) => -1,
+    (final a?, final b?) => a.compareTo(b),
+  };
 }
 
 /// Works out what to show from [events] (the entries of one cat) and

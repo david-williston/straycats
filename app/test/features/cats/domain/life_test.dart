@@ -95,6 +95,14 @@ void main() {
       expect(v.state, LifeState.missing);
     });
 
+    test('an entry the server has not dated yet is the newest', () {
+      const day = PartialDate.day(2026, 11, 5);
+      const found = LifeEvent(id: 'f', type: LifeEventType.found, on: day);
+      final gone = ev(LifeEventType.missing, day, created: 5);
+      expect(life([found, gone]).state, LifeState.found);
+      expect(life([gone, found]).state, LifeState.found);
+    });
+
     test('the same day is settled by creation order', () {
       final v = life([
         ev(LifeEventType.found, const PartialDate.day(2026, 11, 5), created: 2),

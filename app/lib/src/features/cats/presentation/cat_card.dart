@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -275,8 +276,12 @@ class _CatCardState extends ConsumerState<CatCard> {
     final items = [
       for (var i = 0; i < history.length; i++)
         _StoryItem(history[i].time, index: i),
-      for (final e in cat.events) _StoryItem(e.on.start, event: e),
-    ]..sort((a, b) => b.when.compareTo(a.when));
+      // Newest first, also among those of one day.
+      for (final e in cat.life.events.reversed)
+        _StoryItem(e.on.start, event: e),
+    ];
+    // Keeps the order of those at the same time, which a plain sort may not.
+    mergeSort(items, compare: (a, b) => b.when.compareTo(a.when));
     return items;
   }
 
