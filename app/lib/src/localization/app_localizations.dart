@@ -599,12 +599,6 @@ abstract class AppLocalizations {
   /// **'This person has no cats yet.'**
   String get personNoCats;
 
-  /// On the shareable cat card image: the neighbourhood where the cat was met. places is its name.
-  ///
-  /// In en, this message translates to:
-  /// **'Seen around {places}'**
-  String seenAround(String places);
-
   /// Label of an encounter's place: a neighbourhood name and a note that it is only approximate.
   ///
   /// In en, this message translates to:
@@ -659,11 +653,113 @@ abstract class AppLocalizations {
   /// **'A cat with no name yet'**
   String get shareCardNoName;
 
-  /// On the shareable cat card image: the date of the first time the cat was met. date is already formatted.
+  /// On the shareable cat card image: when the cat was first met. date is already formatted as a month and year.
   ///
   /// In en, this message translates to:
   /// **'Known since {date}'**
   String shareCardKnownSince(String date);
+
+  /// On the shareable cat card image: the neighbourhood where the cat was last met. place is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen around {place}'**
+  String shareCardLastSeen(String place);
+
+  /// On the shareable cat card image, in the health and care row: the cat's story has a vaccination. sex is male, female or other (not known).
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{Vaccinated}}'**
+  String shareCardVaccinated(String sex);
+
+  /// On the shareable cat card image, in the health and care row: the cat's story has a check-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Had a check-up'**
+  String get shareCardCheckedUp;
+
+  /// On the shareable cat card image, in the health and care row: the cat looked healthy. sex is male, female or other (not known).
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, other{Looks healthy}}'**
+  String shareCardHealthy(String sex);
+
+  /// Screen reader name of the photo on the share screen, which can be made bigger and smaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo zoom'**
+  String get shareZoomLabel;
+
+  /// On the shareable cat card image: a few words from the person sharing, in quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'“{text}”'**
+  String shareCardQuote(String text);
+
+  /// At the bottom of the shareable cat card image: the app's name and its website.
+  ///
+  /// In en, this message translates to:
+  /// **'StrayCats app · straycats.love'**
+  String get shareCardBrand;
+
+  /// At the bottom of the shareable cat card image: what StrayCats is for. Provisional wording, which mirrors the website's description.
+  ///
+  /// In en, this message translates to:
+  /// **'Making it easier to care for cats, by sharing their stories.'**
+  String get shareCardMission;
+
+  /// Text sent with the card image through the share sheet. name is the cat's name. It must never say anything about where the cat is.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet {name}, a cat I know. StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love'**
+  String shareMessage(String name);
+
+  /// Text sent with the card image through the share sheet when the cat has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet a cat I know. StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love'**
+  String get shareMessageNoName;
+
+  /// Checkbox on the share screen: put the cat's sex, hair and colour on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get shareOptionDescription;
+
+  /// Checkbox on the share screen: put the month the cat was first met on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Known since'**
+  String get shareOptionKnownSince;
+
+  /// Checkbox on the share screen: put the neighbourhood where the cat was last seen on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbourhood'**
+  String get shareOptionNeighbourhood;
+
+  /// Checkbox on the share screen: put how the cat looked and what was done for it on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and care'**
+  String get shareOptionHealth;
+
+  /// Checkbox on the share screen: write a short message that goes on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A few words from you'**
+  String get shareOptionMessage;
+
+  /// Label of the text field for the short message on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get shareMessageLabel;
+
+  /// Small hint under the card preview on the share screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag and pinch the photo to frame it'**
+  String get shareDragHint;
 
   /// Question on the Who is this screen suggesting one of the person's cats for the new photo.
   ///

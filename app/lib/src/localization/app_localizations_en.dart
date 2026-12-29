@@ -286,11 +286,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personNoCats => 'This person has no cats yet.';
 
   @override
-  String seenAround(String places) {
-    return 'Seen around $places';
-  }
-
-  @override
   String placeAround(String name) {
     return 'Around $name (approx. 1 km)';
   }
@@ -324,6 +319,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareCardKnownSince(String date) {
     return 'Known since $date';
   }
+
+  @override
+  String shareCardLastSeen(String place) {
+    return 'Last seen around $place';
+  }
+
+  @override
+  String shareCardVaccinated(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'other': 'Vaccinated'});
+    return '$_temp0';
+  }
+
+  @override
+  String get shareCardCheckedUp => 'Had a check-up';
+
+  @override
+  String shareCardHealthy(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'other': 'Looks healthy'});
+    return '$_temp0';
+  }
+
+  @override
+  String get shareZoomLabel => 'Photo zoom';
+
+  @override
+  String shareCardQuote(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get shareCardBrand => 'StrayCats app · straycats.love';
+
+  @override
+  String get shareCardMission =>
+      'Making it easier to care for cats, by sharing their stories.';
+
+  @override
+  String shareMessage(String name) {
+    return 'Meet $name, a cat I know. StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love';
+  }
+
+  @override
+  String get shareMessageNoName =>
+      'Meet a cat I know. StrayCats: making it easier to care for cats, by sharing their stories. https://straycats.love';
+
+  @override
+  String get shareOptionDescription => 'Description';
+
+  @override
+  String get shareOptionKnownSince => 'Known since';
+
+  @override
+  String get shareOptionNeighbourhood => 'Neighbourhood';
+
+  @override
+  String get shareOptionHealth => 'Health and care';
+
+  @override
+  String get shareOptionMessage => 'A few words from you';
+
+  @override
+  String get shareMessageLabel => 'Your message';
+
+  @override
+  String get shareDragHint => 'Drag and pinch the photo to frame it';
 
   @override
   String thisMightBe(String name) {

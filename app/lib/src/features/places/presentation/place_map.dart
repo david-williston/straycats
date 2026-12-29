@@ -20,9 +20,6 @@ class PlaceMap extends StatefulWidget {
     required this.areas,
     this.height = 180,
     this.tileProvider,
-    this.zoom = 13,
-    this.onTileLoaded,
-    this.onTileFailed,
     this.latest,
   });
 
@@ -35,13 +32,8 @@ class PlaceMap extends StatefulWidget {
   /// One of [areas] to make stand out, drawn over the others.
   final CoarseArea? latest;
 
-  /// How far in the map starts (a circle of 1 km is bigger at higher zoom).
-  final double zoom;
-
-  /// Called as map tiles arrive or fail, so a caller (the share card) can
-  /// tell when the map is ready, or give up on it.
-  final VoidCallback? onTileLoaded;
-  final VoidCallback? onTileFailed;
+  /// How far in the map starts.
+  static const _zoom = 13.0;
 
   /// The circle centres for [areas]: the geohash cell centres.
   static List<LatLng> centres(List<CoarseArea> areas) => [
@@ -56,7 +48,6 @@ class _PlaceMapState extends State<PlaceMap> {
   bool _failed = false;
 
   void _tileFailed() {
-    widget.onTileFailed?.call();
     if (_failed) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) setState(() => _failed = true);
@@ -95,12 +86,12 @@ class _PlaceMapState extends State<PlaceMap> {
                 options: MapOptions(
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,
                   initialCenter: centres.first,
-                  initialZoom: widget.zoom,
+                  initialZoom: PlaceMap._zoom,
                   initialCameraFit: centres.length > 1
                       ? CameraFit.coordinates(
                           coordinates: centres,
                           padding: const EdgeInsets.all(56),
-                          maxZoom: widget.zoom,
+                          maxZoom: PlaceMap._zoom,
                         )
                       : null,
                   interactionOptions: const InteractionOptions(
@@ -115,17 +106,6 @@ class _PlaceMapState extends State<PlaceMap> {
                     userAgentPackageName: 'com.straycats.straycats',
                     tileProvider: widget.tileProvider,
                     errorTileCallback: (_, _, _) => _tileFailed(),
-                    tileBuilder: widget.onTileLoaded == null
-                        ? null
-                        : (context, tile, image) {
-                            if (image.loadFinishedAt != null &&
-                                !image.loadError) {
-                              WidgetsBinding.instance.addPostFrameCallback(
-                                (_) => widget.onTileLoaded?.call(),
-                              );
-                            }
-                            return tile;
-                          },
                   ),
                   CircleLayer(
                     circles: [

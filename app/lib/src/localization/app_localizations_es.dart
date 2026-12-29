@@ -288,11 +288,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personNoCats => 'Esta persona aún no tiene gatos.';
 
   @override
-  String seenAround(String places) {
-    return 'Visto por $places';
-  }
-
-  @override
   String placeAround(String name) {
     return 'Cerca de $name (aprox. 1 km)';
   }
@@ -325,8 +320,81 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String shareCardKnownSince(String date) {
-    return 'Conocido desde el $date';
+    return 'Conocido desde $date';
   }
+
+  @override
+  String shareCardLastSeen(String place) {
+    return 'Última vez por $place';
+  }
+
+  @override
+  String shareCardVaccinated(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Vacunado',
+      'female': 'Vacunada',
+      'other': 'Con vacunas',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shareCardCheckedUp => 'Fue a revisión';
+
+  @override
+  String shareCardHealthy(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Se ve sano',
+      'female': 'Se ve sana',
+      'other': 'Se ve bien',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get shareZoomLabel => 'Zoom de la foto';
+
+  @override
+  String shareCardQuote(String text) {
+    return '«$text»';
+  }
+
+  @override
+  String get shareCardBrand => 'App StrayCats · straycats.love';
+
+  @override
+  String get shareCardMission =>
+      'Para que cuidar gatos sea más fácil, compartiendo sus historias.';
+
+  @override
+  String shareMessage(String name) {
+    return 'Te presento a $name, un gato que conozco. StrayCats: para que cuidar gatos sea más fácil, compartiendo sus historias. https://straycats.love/es/';
+  }
+
+  @override
+  String get shareMessageNoName =>
+      'Te presento a un gato que conozco. StrayCats: para que cuidar gatos sea más fácil, compartiendo sus historias. https://straycats.love/es/';
+
+  @override
+  String get shareOptionDescription => 'Descripción';
+
+  @override
+  String get shareOptionKnownSince => 'Conocido desde';
+
+  @override
+  String get shareOptionNeighbourhood => 'Barrio';
+
+  @override
+  String get shareOptionHealth => 'Salud y cuidados';
+
+  @override
+  String get shareOptionMessage => 'Unas palabras tuyas';
+
+  @override
+  String get shareMessageLabel => 'Tu mensaje';
+
+  @override
+  String get shareDragHint => 'Arrastra y pellizca la foto para encuadrarla';
 
   @override
   String thisMightBe(String name) {

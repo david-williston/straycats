@@ -13,29 +13,32 @@ part 'card_sharer.g.dart';
 class CardSharer {
   CardSharer({
     Future<Directory> Function()? cacheDir,
-    Future<void> Function(String path)? send,
+    Future<void> Function(String path, String? text)? send,
     DateTime Function()? now,
   }) : _cacheDir = cacheDir ?? getTemporaryDirectory,
        _send = send ?? _shareSheet,
        _now = now ?? DateTime.now;
 
   final Future<Directory> Function() _cacheDir;
-  final Future<void> Function(String path) _send;
+  final Future<void> Function(String path, String? text) _send;
   final DateTime Function() _now;
 
   static const _prefix = 'cat-card-';
 
-  static Future<void> _shareSheet(String path) async {
+  static Future<void> _shareSheet(String path, String? text) async {
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(path, mimeType: 'image/png')]),
+      ShareParams(
+        text: text,
+        files: [XFile(path, mimeType: 'image/png')],
+      ),
     );
   }
 
   /// Writes [png] to the cache folder (first deleting earlier cards) and
-  /// opens the share sheet with it. Returns the file.
-  Future<File> share(Uint8List png) async {
+  /// opens the share sheet with it and the message [text]. Returns the file.
+  Future<File> share(Uint8List png, {String? text}) async {
     final file = await write(png);
-    await _send(file.path);
+    await _send(file.path, text);
     return file;
   }
 

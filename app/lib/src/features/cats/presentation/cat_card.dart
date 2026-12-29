@@ -220,31 +220,53 @@ class _CatCardState extends ConsumerState<CatCard> {
     }
   }
 
-  /// The card image's content: the latest photo, the name, the
-  /// most recent neighbourhood and its area, and when the cat was first met.
-  /// Null when there is no photo here to put on it.
+  /// What may go on the share card: the photos that are here to put on it,
+  /// newest first, the looks, when the cat was first met, the latest
+  /// neighbourhood by name only, and whether the story says it was
+  /// sterilised, vaccinated or checked over. No notes, no dates of those and
+  /// no places beyond that name. Null when there is no photo here.
   ShareCardData? _shareData(Cat cat) {
     final history = cat.history;
-    if (history.isEmpty) return null;
-    final photo = _photo(history.first);
-    if (photo == null) return null;
-    final place = history
-        .map((e) => e.place)
-        .where((p) => p?.neighbourhood != null)
-        .firstOrNull;
+    final photos = [
+      for (final e in history)
+        if (_photo(e) case final file?)
+          SharePhoto(
+            id: e.id,
+            file: file,
+            time: e.time,
+            conditions: e.details.conditions,
+            care: e.details.care,
+          ),
+    ];
+    if (photos.isEmpty) return null;
+    final now = DateTime.now();
+    final past = cat.life.events.where((e) => !e.on.isInFuture(now)).toList();
+    bool had(HealthKind kind) =>
+        past.any((e) => e.type == LifeEventType.health && e.kind == kind);
     return ShareCardData(
       name: cat.name,
-      photo: photo,
-      firstMet: history.last.time,
-      neighbourhood: place?.neighbourhood,
-      area: place?.area,
+      photos: photos,
+      sex: cat.sex,
+      hair: cat.hair,
+      colour: cat.colour,
+      knownSince: cat.firstMet,
+      neighbourhood: history
+          .map((e) => e.place?.neighbourhood)
+          .nonNulls
+          .firstOrNull,
+      sterilised: past.any((e) => e.type == LifeEventType.sterilised),
+      vaccinated: had(HealthKind.vaccination),
+      checkedUp: had(HealthKind.checkup),
     );
   }
 
+  /// Opens the share screen on the photo in the middle of the strip.
   void _share(ShareCardData data) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => ShareCardPage(data: data)));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ShareCardPage(data: data, initialPhoto: _shown.id),
+      ),
+    );
   }
 
   /// The entries of the story, newest first: encounters (by [index] into

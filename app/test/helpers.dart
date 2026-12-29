@@ -32,6 +32,7 @@ import 'package:straycats/src/features/places/domain/coarse_area.dart';
 import 'package:straycats/src/features/places/domain/place.dart';
 import 'package:straycats/src/features/settings/data/fake_language_repository.dart';
 import 'package:straycats/src/features/settings/data/language_repository.dart';
+import 'package:straycats/src/features/share/data/share_choices_repository.dart';
 import 'package:straycats/src/features/startup/application/app_startup.dart';
 
 /// A cat with one encounter per time (milliseconds since the epoch).
@@ -93,6 +94,9 @@ List<Override> fakeOverrides({
     photoUploaderProvider.overrideWithValue(uploader ?? FakePhotoUploader()),
     localPhotoCacheProvider.overrideWithValue(FakeLocalPhotoCache()),
     offerRepositoryProvider.overrideWithValue(offers ?? FakeOfferRepository()),
+    shareChoicesRepositoryProvider.overrideWithValue(
+      FakeShareChoicesRepository(),
+    ),
     languageRepositoryProvider.overrideWithValue(
       language ?? FakeLanguageRepository(),
     ),
