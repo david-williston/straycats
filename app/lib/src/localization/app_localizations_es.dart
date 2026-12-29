@@ -592,7 +592,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get storyEditTitle => 'Editar esta entrada';
 
   @override
-  String get storyDeleteTitle => '¿Eliminar esta entrada?';
+  String storyDeleteTitle(String entry) {
+    return '¿Eliminar “$entry”?';
+  }
 
   @override
   String get storyDeleteBody =>

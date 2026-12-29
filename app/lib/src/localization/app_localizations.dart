@@ -1031,11 +1031,11 @@ abstract class AppLocalizations {
   /// **'Edit this entry'**
   String get storyEditTitle;
 
-  /// Title of the confirmation before deleting an entry of a cat's story.
+  /// Title of the confirmation before deleting an entry of a cat's story; {entry} is its sentence, like "Check-up on Nov 24, 2026".
   ///
   /// In en, this message translates to:
-  /// **'Delete this entry?'**
-  String get storyDeleteTitle;
+  /// **'Delete “{entry}”?'**
+  String storyDeleteTitle(String entry);
 
   /// Body of the confirmation before deleting an entry of a cat's story.
   ///

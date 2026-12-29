@@ -607,7 +607,7 @@ void main() {
       await tapEntry(tester, 'Born around 2019');
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
-      expect(find.text('Delete this entry?'), findsOneWidget);
+      expect(find.text('Delete “Born around 2019”?'), findsOneWidget);
       expect(repo.deletedEvents, isEmpty);
       await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
       await tester.pumpAndSettle();

@@ -176,7 +176,7 @@
   "storyYouRecorded": "Lo registraste tú",
   "storyEntryOptions": "Editar o eliminar esta entrada",
   "storyEditTitle": "Editar esta entrada",
-  "storyDeleteTitle": "¿Eliminar esta entrada?",
+  "storyDeleteTitle": "¿Eliminar “{entry}”?",
   "storyDeleteBody": "Se quitará de su historia. El gato, sus fotos y sus otras entradas se quedan.",
   "storyConflictTitle": "Puede que no coincidan — revísalos",
   "storyConflictDuplicate": "{type, select, born{Hay dos fechas de su nacimiento. ¿Alguna está mal?} sterilised{Hay dos fechas de su esterilización. ¿Alguna está mal?} other{Hay dos fechas de su fallecimiento. ¿Alguna está mal?}}",

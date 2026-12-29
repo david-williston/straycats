@@ -580,7 +580,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storyEditTitle => 'Edit this entry';
 
   @override
-  String get storyDeleteTitle => 'Delete this entry?';
+  String storyDeleteTitle(String entry) {
+    return 'Delete “$entry”?';
+  }
 
   @override
   String get storyDeleteBody =>

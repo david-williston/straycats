@@ -179,10 +179,17 @@ Future<void> editStoryEntry(
     );
     return;
   }
+  // Says which one, as the story does: the wrong card is easily tapped.
+  final entry = lifeEventLabel(
+    l10n,
+    event,
+    Localizations.localeOf(context).toString(),
+    sex: cat.sex,
+  );
   final sure = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(l10n.storyDeleteTitle),
+      title: Text(l10n.storyDeleteTitle(entry)),
       content: Text(l10n.storyDeleteBody),
       actions: [
         TextButton(
