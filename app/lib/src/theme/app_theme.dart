@@ -27,6 +27,16 @@ class CatColors {
 }
 
 const _fontFamily = 'Nunito';
+const _scriptFontFamily = 'Dancing Script';
+
+/// A cat's name, large, in a handwriting face.
+TextStyle catNameStyle(ColorScheme scheme) => TextStyle(
+  fontFamily: _scriptFontFamily,
+  fontSize: 34,
+  fontWeight: FontWeight.w700,
+  fontVariations: const [FontVariation('wght', 700)],
+  color: scheme.onSurface,
+);
 
 /// Corner radius for cards, photos, sheets and fields (the site's 12px).
 const catRadius = 12.0;

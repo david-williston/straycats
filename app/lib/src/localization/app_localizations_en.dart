@@ -61,10 +61,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hideMap => 'Hide map';
 
   @override
-  String get storyHeading => 'Story';
+  String get noDescription => 'No description yet';
 
   @override
-  String get add => 'Add';
+  String get aboutHeading => 'About';
+
+  @override
+  String get lastSeenHeading => 'Last seen around';
+
+  @override
+  String get lastSeenHere => 'Here (approx. 1 km)';
+
+  @override
+  String catPhotoLabel(String date, int number, int total) {
+    return 'Photo $number of $total, $date';
+  }
+
+  @override
+  String get pauseSlideshow => 'Pause';
+
+  @override
+  String get playSlideshow => 'Play';
+
+  @override
+  String get openFullScreen => 'Full screen';
+
+  @override
+  String get storyHeading => 'Story';
 
   @override
   String get language => 'Language';
@@ -395,6 +418,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyAdd => 'Add to story';
+
+  @override
+  String storyAddTitle(String name) {
+    return 'Add to $name\'s story';
+  }
 
   @override
   String get storyAddMissing => 'Went missing';

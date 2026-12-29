@@ -25,6 +25,7 @@ import 'package:straycats/src/features/cats/data/offer_repository.dart';
 import 'package:straycats/src/features/cats/data/photo_repository.dart';
 import 'package:straycats/src/features/cats/domain/cat.dart';
 import 'package:straycats/src/features/cats/domain/encounter.dart';
+import 'package:straycats/src/features/cats/presentation/cat_head_button.dart';
 import 'package:straycats/src/features/cats/data/fake_place_service.dart';
 import 'package:straycats/src/features/places/data/place_service.dart';
 import 'package:straycats/src/features/places/domain/coarse_area.dart';
@@ -182,16 +183,22 @@ Cat catAt(String id, String name, List<(int, String?)> met) => Cat(
   ],
 );
 
-/// On the cat card: the button by the name, and the one on the shown
+/// On the cat card: the cat-head button at the bottom.
+final addToStoryButton = find.byType(CatHeadButton);
+
+/// On the cat card: the button on the "About" card, and the one on the shown
 /// encounter.
-final editCatButton = find.byIcon(Icons.edit_outlined);
-Finder editEncounterButton([String label = 'Edit']) =>
-    find.descendant(of: find.byType(Card), matching: find.text(label));
+final editCatButton = find.descendant(
+  of: find.byKey(const ValueKey('about-card')),
+  matching: find.byIcon(Icons.edit_outlined),
+);
+Finder editEncounterButton([String label = 'Edit encounter']) =>
+    find.byTooltip(label);
 
 /// Opens the sheet of the shown encounter.
 Future<void> editShownEncounter(
   WidgetTester tester, [
-  String label = 'Edit',
+  String label = 'Edit encounter',
 ]) async {
   await tester.ensureVisible(editEncounterButton(label));
   await tester.pumpAndSettle();

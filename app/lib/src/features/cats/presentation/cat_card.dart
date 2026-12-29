@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -8,29 +10,34 @@ import '../../../common_widgets/cat_photo.dart';
 import '../../../localization/app_localizations.dart';
 import '../../../localization/encounter_labels.dart';
 import '../../../theme/app_theme.dart';
-import '../../admin/data/other_photo_cache.dart';
-import '../../places/domain/coarse_area.dart';
 import '../../places/domain/place.dart';
 import '../../places/presentation/place_map.dart';
 import '../../share/presentation/share_card.dart';
 import '../../share/presentation/share_card_page.dart';
-import '../data/local_photo_cache.dart';
 import '../domain/cat.dart';
 import '../domain/encounter.dart';
 import '../domain/life.dart';
+import 'cat_info_cards.dart';
+import 'cat_name_title.dart';
 import 'cat_tile.dart';
 import 'cats_controller.dart';
 import 'encounter_details_form.dart';
+import 'encounter_photo.dart';
+import 'film_strip.dart';
 import 'life_badge.dart';
+import 'photo_full_screen.dart';
 import 'story_widgets.dart';
 import '../domain/life_event.dart';
-import 'cat_looks.dart';
 import 'story_actions.dart';
+import 'cat_head_button.dart';
 
-/// The cat card: a photo large (pinch to zoom), the name with an Edit button
-/// (name and looks, in a sheet), where the cat is seen, and its story: every
-/// encounter and life entry newest first. Tapping an encounter shows its
-/// photo; the shown one has its own Edit button. The page scrolls.
+/// The cat card: the name in the app bar, the photos as a strip of film (tap
+/// the middle one for full screen), two cards, the looks with an Edit button
+/// (name and looks, in a sheet) and where the cat was last seen, and its
+/// story: every encounter and life entry newest first. The encounter whose
+/// photo is in the middle of the strip is marked and has its own Edit button;
+/// tapping another shows its photo. A cat-head button floats over the bottom
+/// of the page and adds to the story.
 ///
 /// With [ownerUid] it is another person's cat, shown to an admin: read only
 /// (no editing, adding, deleting or sharing) and with the owner's photos.
@@ -47,23 +54,25 @@ class CatCard extends ConsumerStatefulWidget {
 }
 
 class _CatCardState extends ConsumerState<CatCard> {
-  final _zoom = TransformationController();
-  int _shown = 0;
-  bool _showMap = false;
+  final _shown = ShownPhoto();
 
-  /// Fingers on the photo, and whether the page is held still for them.
-  int _onPhoto = 0;
-  bool _holdPage = false;
+  ScrollController? _stories;
 
-  /// The cat as it is now, so edits and deletes show at once.
-  Cat get _cat => widget.readOnly
-      ? widget.cat
-      : ref
-                .watch(catsControllerProvider)
-                .value
-                ?.where((c) => c.id == widget.cat.id)
-                .firstOrNull ??
-            widget.cat;
+  /// The empty space before the first story card and after the last one.
+  double _room = _margin;
+  final _cardKeys = <String, GlobalKey>{};
+
+  /// The encounter marked in the story, if any.
+  String? _marked;
+
+  static const _margin = 16.0;
+  static const _storyCardWidth = 176.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _shown.addListener(() => setState(() {}));
+  }
 
   Future<void> _edit(Cat cat, Encounter e) async {
     final l10n = AppLocalizations.of(context);
@@ -157,164 +166,58 @@ class _CatCardState extends ConsumerState<CatCard> {
           ),
         );
         if (sure == true) {
-          setState(() => _shown = 0);
           controller.deleteEncounter(e.id);
         }
     }
   }
 
   /// The photo of [e], from this person's store or the owner's cache.
-  File? _photo(Encounter e) => ref
-      .watch(
-        widget.ownerUid == null
-            ? photoFileProvider(e.photoId)
-            : ownerPhotoFileProvider(widget.ownerUid!, e.photoId),
-      )
-      .value;
+  File? _photo(Encounter e) => watchPhoto(ref, e, widget.ownerUid).value;
 
-  /// The photo, [height] tall. In a page that scrolls, a pinch (or a drag
-  /// while zoomed in) must move the photo and not the page, so the page is
-  /// held still for those.
-  Widget _photoView(List<Encounter> history, int shown, double height) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Listener(
-        onPointerDown: (_) {
-          _onPhoto++;
-          if (_onPhoto > 1 || _zoom.value.getMaxScaleOnAxis() > 1.01) {
-            setState(() => _holdPage = true);
-          }
-        },
-        onPointerUp: (_) => _liftedFromPhoto(),
-        onPointerCancel: (_) => _liftedFromPhoto(),
-        // The rounded corners follow the photo, not the space beside it.
-        child: Center(
-          child: SizedBox(
-            height: height,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(catRadius * 1.5),
-              child: ColoredBox(
-                color: theme.colorScheme.surfaceContainerHighest,
-                child: Hero(
-                  tag: CatTile.heroTag(widget.cat, widget.ownerUid),
-                  child: InteractiveViewer(
-                    transformationController: _zoom,
-                    child: CatPhoto(
-                      history.isEmpty ? null : _photo(history[shown]),
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
+  Object get _heroTag => CatTile.heroTag(widget.cat, widget.ownerUid);
+
+  void _openFullScreen(int standInWidth) {
+    Navigator.of(context).push(
+      photoFullScreenRoute(
+        context,
+        PhotoFullScreenPage(
+          cat: widget.cat,
+          photo: _shown,
+          standInWidth: standInWidth,
+          ownerUid: widget.ownerUid,
+          heroTag: _heroTag,
         ),
       ),
     );
   }
 
-  void _liftedFromPhoto() {
-    if (_onPhoto > 0) _onPhoto--;
-    if (_onPhoto == 0 && _holdPage) setState(() => _holdPage = false);
-  }
-
-  /// The name as a title, with the button that edits it and the looks.
-  Widget _title(Cat cat, AppLocalizations l10n, ThemeData theme) {
-    final named = cat.name.isNotEmpty;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  named
-                      ? cat.name
-                      : widget.readOnly
-                      ? l10n.shareCardNoName
-                      : l10n.giveCatAName,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: named
-                        ? theme.colorScheme.onSurface
-                        : theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ),
-            if (!widget.readOnly)
-              TextButton.icon(
-                onPressed: () => editCat(context, cat),
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(l10n.edit),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// "Seen around X, Y", with a button that shows the approximate areas on a
-  /// small map.
-  Widget _seenAround(
-    List<Encounter> history,
-    AppLocalizations l10n,
-    ThemeData theme,
-  ) {
-    final places = [
-      for (final e in history)
-        if (e.place != null) e.place!,
-    ];
-    if (places.isEmpty) return const SizedBox.shrink();
-    final names = <String>[];
-    final areas = <CoarseArea>[];
-    for (final p in places) {
-      final n = p.neighbourhood;
-      if (n != null && !names.contains(n)) names.add(n);
-      if (!areas.contains(p.area)) areas.add(p.area);
+  /// Scrolls the story sideways, if it has to, until the card of the
+  /// encounter [id] is in view. The page itself does not move.
+  /// Under another page it is there at once.
+  void _reveal(String id) {
+    final card = _cardKeys[id]?.currentContext?.findRenderObject();
+    final stories = _stories;
+    if (card == null || stories == null || !stories.hasClients) return;
+    final viewport = RenderAbstractViewport.of(card);
+    final position = stories.position;
+    // The offsets with the card at the left edge and at the right one.
+    final left = viewport.getOffsetToReveal(card, 0, axis: Axis.horizontal);
+    final right = viewport.getOffsetToReveal(card, 1, axis: Axis.horizontal);
+    var to = position.pixels;
+    if (to > left.offset) to = left.offset - _margin;
+    if (to < right.offset) to = right.offset + _margin;
+    to = to.clamp(position.minScrollExtent, position.maxScrollExtent);
+    if (to == position.pixels) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true) ||
+        MediaQuery.disableAnimationsOf(context)) {
+      stories.jumpTo(to);
+    } else {
+      stories.animateTo(
+        to,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.place_outlined,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  names.isEmpty
-                      ? l10n.placeAroundUnnamed
-                      : l10n.seenAround(names.join(', ')),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: () => setState(() => _showMap = !_showMap),
-                child: Text(_showMap ? l10n.hideMap : l10n.showMap),
-              ),
-            ],
-          ),
-          if (_showMap)
-            Padding(
-              padding: const EdgeInsets.only(right: 8, bottom: 8),
-              child: PlaceMap(areas: areas, height: 160),
-            ),
-        ],
-      ),
-    );
   }
 
   /// The card image's content: the latest photo, the name, the
@@ -358,14 +261,13 @@ class _CatCardState extends ConsumerState<CatCard> {
   Widget _storyCard(
     Cat cat,
     _StoryItem item,
-    int shown,
     ThemeData theme,
     AppLocalizations l10n,
     String locale,
   ) {
     final ev = item.event;
     if (ev == null) {
-      return _encounterCard(cat, item.index!, shown, theme, l10n, locale);
+      return _encounterCard(cat, item.index!, theme, l10n, locale);
     }
     return StoryEventCard(
       event: ev,
@@ -378,20 +280,23 @@ class _CatCardState extends ConsumerState<CatCard> {
   }
 
   /// One encounter of the timeline: its photo, date, place and details. A tap
-  /// shows its photo at the top; the shown one has an Edit button.
+  /// shows its photo in the strip; the marked one has an Edit button in the
+  /// corner, whose room beside the date every card keeps, so that the story's
+  /// height does not change.
   Widget _encounterCard(
     Cat cat,
     int i,
-    int shown,
     ThemeData theme,
     AppLocalizations l10n,
     String locale,
   ) {
     final e = cat.history[i];
-    final selected = i == shown;
+    final selected = e.id == _marked;
     return SizedBox(
-      width: 148,
+      key: _cardKeys.putIfAbsent(e.id, GlobalKey.new),
+      width: _storyCardWidth,
       child: Card(
+        semanticContainer: false,
         color: selected ? theme.colorScheme.surfaceContainerHighest : null,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(catRadius),
@@ -402,64 +307,125 @@ class _CatCardState extends ConsumerState<CatCard> {
                 : theme.colorScheme.outlineVariant,
           ),
         ),
-        child: InkWell(
-          onTap: () {
-            // Another photo starts unzoomed.
-            if (i != shown) _zoom.value = Matrix4.identity();
-            setState(() => _shown = i);
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 72,
-                    child: CatPhoto(_photo(e), cacheWidth: 300),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  DateFormat.yMMMd(locale).format(e.time),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                if (e.place != null)
-                  _PlaceLine(e.place!.neighbourhood ?? l10n.placeAroundUnnamed),
-                if (e.details.summary(l10n).isNotEmpty)
-                  Text(
-                    e.details.summary(l10n),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                if (e.details.note.isNotEmpty)
-                  Text(
-                    e.details.note,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                if (selected && !widget.readOnly)
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Tooltip(
-                      message: l10n.editEncounter,
-                      child: TextButton(
-                        onPressed: () => _edit(cat, e),
-                        child: Text(l10n.edit),
+        child: Stack(
+          fit: StackFit.passthrough,
+          children: [
+            Semantics(
+              container: true,
+              button: true,
+              selected: selected,
+              child: InkWell(
+                onTap: () => _shown.show(e.id),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Small: it only says there is a photo, which the strip
+                      // shows.
+                      Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: SizedBox.square(
+                              dimension: 32,
+                              child: CatPhoto(_photo(e), cacheWidth: 160),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                right: widget.readOnly ? 0 : 24,
+                              ),
+                              child: Text(
+                                DateFormat.yMMMd(locale).format(e.time),
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: theme.colorScheme.onSurface,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 4),
+                      if (e.place != null)
+                        _PlaceLine(
+                          e.place!.neighbourhood ?? l10n.placeAroundUnnamed,
+                        ),
+                      if (e.details.summary(l10n).isNotEmpty)
+                        Text(
+                          e.details.summary(l10n),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      if (e.details.note.isNotEmpty)
+                        Text(
+                          e.details.note,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                    ],
                   ),
-              ],
+                ),
+              ),
             ),
-          ),
+            if (selected && !widget.readOnly)
+              Positioned(
+                top: 0,
+                right: 0,
+                child: IconButton(
+                  icon: const Icon(Icons.edit_outlined),
+                  iconSize: 18,
+                  color: theme.colorScheme.primary,
+                  tooltip: l10n.editEncounter,
+                  onPressed: () => _edit(cat, e),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The story, sideways. With the cat head over the page there is room
+  /// before the first card and after the last, so that any card can be slid
+  /// out from under it; it starts with the first at the edge.
+  Widget _storyRow(List<Widget> cards, double width) {
+    final room = widget.readOnly
+        ? _margin
+        : (width + catHeadSize.width) / 2 + 8;
+    final stories = _stories ??= ScrollController(
+      initialScrollOffset: room - _margin,
+    );
+    final grown = room - _room;
+    _room = room;
+    // The screen turned: the same cards stay in view.
+    if (grown != 0 && stories.hasClients) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && stories.hasClients) {
+          stories.jumpTo(math.max(0, stories.offset + grown));
+        }
+      });
+    }
+    return SingleChildScrollView(
+      controller: stories,
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.fromLTRB(room, 0, room, 8),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var n = 0; n < cards.length; n++)
+              Padding(
+                padding: EdgeInsets.only(left: n == 0 ? 0 : 8),
+                child: cards[n],
+              ),
+          ],
         ),
       ),
     );
@@ -467,7 +433,8 @@ class _CatCardState extends ConsumerState<CatCard> {
 
   @override
   void dispose() {
-    _zoom.dispose();
+    _shown.dispose();
+    _stories?.dispose();
     super.dispose();
   }
 
@@ -476,12 +443,24 @@ class _CatCardState extends ConsumerState<CatCard> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
-    final cat = _cat;
+    final cat = watchCat(ref, widget.cat, widget.ownerUid);
     final history = cat.history;
-    final shown = _shown < history.length ? _shown : 0;
+    _shown.sync(history);
+    final marked = _shown.id;
+    if (marked != _marked) {
+      _marked = marked;
+      if (marked != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _reveal(marked);
+        });
+      }
+    }
     final story = _story(cat, history);
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: catNameBarHeight,
+        centerTitle: true,
+        title: CatNameTitle(cat: cat, readOnly: widget.readOnly),
         actions: [
           // Only your own cats: an admin's read-only view never shares.
           if (!widget.readOnly)
@@ -493,54 +472,46 @@ class _CatCardState extends ConsumerState<CatCard> {
               ),
         ],
       ),
+      // The page has no text fields: a keyboard over a sheet leaves it be.
+      resizeToAvoidBottomInset: false,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: widget.readOnly
+          ? null
+          : CatHeadButton(
+              label: l10n.storyAdd,
+              onPressed: () => addToStory(context, ref, cat),
+            ),
       body: SafeArea(
         top: false,
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
-            physics: _holdPage ? const NeverScrollableScrollPhysics() : null,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _photoView(
-                  history,
-                  shown,
-                  (constraints.maxHeight * 0.4).clamp(200.0, 520.0),
+                FilmStrip(
+                  shown: _shown,
+                  history: history,
+                  ownerUid: widget.ownerUid,
+                  height: (constraints.maxHeight * 0.49).clamp(200.0, 480.0),
+                  heroTag: _heroTag,
+                  onOpen: history.isEmpty ? null : _openFullScreen,
                 ),
-                _title(cat, l10n, theme),
-                CatLooksLine(cat: cat),
                 if (cat.life.state != LifeState.known)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: LifeBadge(cat: cat),
                     ),
                   ),
-                _seenAround(history, l10n, theme),
+                CatInfoCards(cat: cat, readOnly: widget.readOnly),
                 StorySection(cat: cat, readOnly: widget.readOnly),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var n = 0; n < story.length; n++)
-                          Padding(
-                            padding: EdgeInsets.only(left: n == 0 ? 0 : 12),
-                            child: _storyCard(
-                              cat,
-                              story[n],
-                              shown,
-                              theme,
-                              l10n,
-                              locale,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
+                _storyRow([
+                  for (final item in story)
+                    _storyCard(cat, item, theme, l10n, locale),
+                ], constraints.maxWidth),
+                // So that the page can scroll clear of the cat head.
+                if (!widget.readOnly) SizedBox(height: catHeadSize.height + 24),
               ],
             ),
           ),

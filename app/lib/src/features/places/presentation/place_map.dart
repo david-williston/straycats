@@ -23,6 +23,7 @@ class PlaceMap extends StatefulWidget {
     this.zoom = 13,
     this.onTileLoaded,
     this.onTileFailed,
+    this.latest,
   });
 
   final List<CoarseArea> areas;
@@ -30,6 +31,9 @@ class PlaceMap extends StatefulWidget {
 
   /// For tests; defaults to OpenStreetMap over the network.
   final TileProvider? tileProvider;
+
+  /// One of [areas] to make stand out, drawn over the others.
+  final CoarseArea? latest;
 
   /// How far in the map starts (a circle of 1 km is bigger at higher zoom).
   final double zoom;
@@ -59,11 +63,26 @@ class _PlaceMapState extends State<PlaceMap> {
     });
   }
 
+  CircleMarker _circle(LatLng at, ThemeData theme, {bool strong = false}) =>
+      CircleMarker(
+        point: at,
+        radius: placeCircleRadiusMetres,
+        useRadiusInMeter: true,
+        color: theme.colorScheme.primary.withValues(alpha: strong ? 0.5 : 0.25),
+        borderColor: theme.colorScheme.primary,
+        borderStrokeWidth: strong ? 4 : 2,
+      );
+
   @override
   Widget build(BuildContext context) {
     if (_failed || widget.areas.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final centres = PlaceMap.centres(widget.areas);
+    final latest = widget.latest;
+    final others = PlaceMap.centres([
+      for (final a in widget.areas)
+        if (a != latest) a,
+    ]);
     return Semantics(
       label: AppLocalizations.of(context).approximateAreaMap,
       child: ClipRRect(
@@ -110,16 +129,12 @@ class _PlaceMapState extends State<PlaceMap> {
                   ),
                   CircleLayer(
                     circles: [
-                      for (final c in centres)
-                        CircleMarker(
-                          point: c,
-                          radius: placeCircleRadiusMetres,
-                          useRadiusInMeter: true,
-                          color: theme.colorScheme.primary.withValues(
-                            alpha: 0.25,
-                          ),
-                          borderColor: theme.colorScheme.primary,
-                          borderStrokeWidth: 2,
+                      for (final c in others) _circle(c, theme),
+                      if (latest != null)
+                        _circle(
+                          PlaceMap.centres([latest]).single,
+                          theme,
+                          strong: true,
                         ),
                     ],
                   ),

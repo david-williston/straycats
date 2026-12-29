@@ -62,10 +62,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hideMap => 'Ocultar mapa';
 
   @override
-  String get storyHeading => 'Historia';
+  String get noDescription => 'Sin descripción todavía';
 
   @override
-  String get add => 'Añadir';
+  String get aboutHeading => 'Cómo es';
+
+  @override
+  String get lastSeenHeading => 'Última vez por';
+
+  @override
+  String get lastSeenHere => 'Esta zona (aprox. 1 km)';
+
+  @override
+  String catPhotoLabel(String date, int number, int total) {
+    return 'Foto $number de $total, $date';
+  }
+
+  @override
+  String get pauseSlideshow => 'Pausa';
+
+  @override
+  String get playSlideshow => 'Reproducir';
+
+  @override
+  String get openFullScreen => 'Pantalla completa';
+
+  @override
+  String get storyHeading => 'Historia';
 
   @override
   String get language => 'Idioma';
@@ -398,6 +421,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get storyAdd => 'Añadir a su historia';
+
+  @override
+  String storyAddTitle(String name) {
+    return 'Añadir a la historia de $name';
+  }
 
   @override
   String get storyAddMissing => 'Se perdió';

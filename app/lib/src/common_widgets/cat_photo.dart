@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+/// The width photos are decoded at for the grid.
+const gridPhotoWidth = 600;
+
 /// A photo from the cats folder, with a placeholder if it cannot be shown.
 class CatPhoto extends StatelessWidget {
   const CatPhoto(

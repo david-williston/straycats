@@ -103,6 +103,12 @@ flutter:
           weight: 700
         - asset: assets/fonts/Nunito-Variable.ttf
           weight: 800
+    # Dancing Script (SIL Open Font License, see
+    # assets/fonts/DancingScript-OFL.txt), for a cat's name. One variable file.
+    - family: Dancing Script
+      fonts:
+        - asset: assets/fonts/DancingScript-Variable.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:

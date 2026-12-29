@@ -162,7 +162,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Durmiendo, Muy delgado, Le di de comer'), findsOneWidget);
 
-    await editShownEncounter(tester, 'Editar');
+    await editShownEncounter(tester, 'Editar encuentro');
     expect(find.text('Editar encuentro'), findsOneWidget);
     expect(find.text('¿Qué estaba haciendo?'), findsOneWidget);
     expect(find.text('¿Cómo se veía?'), findsOneWidget);

@@ -185,29 +185,71 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get edit;
 
-  /// Button next to where a cat is seen, that shows the approximate areas on a small map.
+  /// Tooltip of the map icon button on the card saying where a cat was last seen, which shows the approximate areas on a small map.
   ///
   /// In en, this message translates to:
   /// **'Map'**
   String get showMap;
 
-  /// Button that hides that map again.
+  /// Tooltip of that button while the map is open: hides it again.
   ///
   /// In en, this message translates to:
   /// **'Hide map'**
   String get hideMap;
+
+  /// Line on a cat's card, under About, when its sex, hair and colour are all unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No description yet'**
+  String get noDescription;
+
+  /// Small heading of the card on a cat's page with its sex, hair and colour.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutHeading;
+
+  /// Small heading of the card on a cat's page with the neighbourhood of the latest encounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen around'**
+  String get lastSeenHeading;
+
+  /// Under that heading, when only the rough area is known, not a neighbourhood name.
+  ///
+  /// In en, this message translates to:
+  /// **'Here (approx. 1 km)'**
+  String get lastSeenHere;
+
+  /// Screen reader label of a photo in the strip of a cat's photos: its place in the strip and the date it was taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number} of {total}, {date}'**
+  String catPhotoLabel(String date, int number, int total);
+
+  /// Button that stops a cat's photos changing by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseSlideshow;
+
+  /// Button that makes a cat's photos change by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playSlideshow;
+
+  /// What a screen reader says a tap on the middle photo of a cat's strip does: open it full screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get openFullScreen;
 
   /// Heading above the timeline of a cat's encounters and life entries.
   ///
   /// In en, this message translates to:
   /// **'Story'**
   String get storyHeading;
-
-  /// Short button next to the Story heading that adds something to the story.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get add;
 
   /// Tooltip of the app bar button that opens the language choices, and title of that dialog.
   ///
@@ -557,7 +599,7 @@ abstract class AppLocalizations {
   /// **'This person has no cats yet.'**
   String get personNoCats;
 
-  /// Header on a cat's card listing the neighbourhoods where it was met. places is a comma-separated list.
+  /// On the shareable cat card image: the neighbourhood where the cat was met. places is its name.
   ///
   /// In en, this message translates to:
   /// **'Seen around {places}'**
@@ -707,11 +749,17 @@ abstract class AppLocalizations {
   /// **'{first} – {last}'**
   String lifeRememberedDates(String first, String last);
 
-  /// Tooltip of the Add button on a cat's card, which opens the choices for adding something to the cat's story.
+  /// Tooltip and screen reader label of the cat-head button on a cat's card, which opens the choices for adding something to the cat's story. Also the title of those choices for a cat with no name.
   ///
   /// In en, this message translates to:
   /// **'Add to story'**
   String get storyAdd;
+
+  /// Title of the choices for adding something to a named cat's story.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {name}\'s story'**
+  String storyAddTitle(String name);
 
   /// Choice and dialog title: say that the cat has gone missing.
   ///

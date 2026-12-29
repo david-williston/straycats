@@ -375,8 +375,36 @@ void main() {
     },
   );
 
+  testWidgets('the latest area is drawn last and stronger', (tester) async {
+    final older = CoarseArea.fromGeohash('9g3q4k');
+    final latest = CoarseArea.fromGeohash('9g3qrj');
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: PlaceMap(
+            areas: [latest, older],
+            latest: latest,
+            tileProvider: _BlankTiles(),
+          ),
+        ),
+      ),
+    );
+    final circles = tester
+        .widget<CircleLayer>(find.byType(CircleLayer))
+        .circles;
+    expect(circles, hasLength(2));
+    expect(circles.last.point, PlaceMap.centres([latest]).single);
+    expect(circles.last.color.a, greaterThan(circles.first.color.a));
+    expect(
+      circles.last.borderStrokeWidth,
+      greaterThan(circles.first.borderStrokeWidth),
+    );
+  });
+
   testWidgets(
-    'the cat card shows the neighbourhood on the encounter and in Seen around',
+    'the cat card shows the neighbourhood on the encounter and in Last seen around',
     (tester) async {
       final e = Encounter(
         id: '1000',
@@ -396,8 +424,9 @@ void main() {
       await tester.tap(find.text('Ciccio'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Seen around Rinconada'), findsOneWidget);
-      expect(find.text('Rinconada'), findsOneWidget);
+      // On the encounter, and under "Last seen around".
+      expect(find.text('Last seen around'), findsOneWidget);
+      expect(find.text('Rinconada'), findsNWidgets(2));
 
       await editShownEncounter(tester);
       expect(find.text('Around Rinconada (approx. 1 km)'), findsOneWidget);
@@ -428,7 +457,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.updated.single.$2.place, isNull);
-    expect(find.text('Seen around Rinconada'), findsNothing);
+    expect(find.text('Last seen around'), findsNothing);
   });
 }
 

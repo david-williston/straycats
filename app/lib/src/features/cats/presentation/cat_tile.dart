@@ -49,7 +49,7 @@ class CatTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final named = cat.name.isNotEmpty;
     final scheme = theme.colorScheme;
-    Widget image = CatPhoto(photo, cacheWidth: 600);
+    Widget image = CatPhoto(photo, cacheWidth: gridPhotoWidth);
     if (hero) image = Hero(tag: heroTag(cat, ownerUid), child: image);
     return Semantics(
       button: onTap != null,

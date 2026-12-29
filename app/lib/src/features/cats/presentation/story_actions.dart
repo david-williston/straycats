@@ -31,10 +31,10 @@ const _typesInOrder = [
   LifeEventType.health,
 ];
 
-/// "Add to story": the six choices, then the date dialog. A once-only type
-/// that is already in the story says so, and its dialog opens on changing
-/// that entry's date, with "Add another anyway" to add a second. Nothing is
-/// ever refused.
+/// "Add to {name}'s story": the six choices, then the date dialog. A
+/// once-only type that is already in the story says so, and its dialog opens
+/// on changing that entry's date, with "Add another anyway" to add a second.
+/// Nothing is ever refused.
 Future<void> addToStory(
   BuildContext context,
   WidgetRef ref,
@@ -47,35 +47,53 @@ Future<void> addToStory(
       type ??
       await showModalBottomSheet<LifeEventType>(
         context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
         showDragHandle: true,
         builder: (context) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final t in _typesInOrder)
-                Builder(
-                  builder: (context) {
-                    final existing = t.onceOnly ? cat.life.latestOf(t) : null;
-                    return ListTile(
-                      leading: Icon(lifeTypeIcon(t)),
-                      title: Text(lifeTypeName(l10n, t, sex: cat.sex)),
-                      subtitle: existing == null
-                          ? null
-                          : Text(
-                              l10n.storyAlreadyIn(
-                                lifeEventLabel(
-                                  l10n,
-                                  existing,
-                                  locale,
-                                  sex: cat.sex,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Lines up with the list's icons.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 24, 8),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      cat.name.isEmpty
+                          ? l10n.storyAdd
+                          : l10n.storyAddTitle(cat.name),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ),
+                for (final t in _typesInOrder)
+                  Builder(
+                    builder: (context) {
+                      final existing = t.onceOnly ? cat.life.latestOf(t) : null;
+                      return ListTile(
+                        leading: Icon(lifeTypeIcon(t)),
+                        title: Text(lifeTypeName(l10n, t, sex: cat.sex)),
+                        subtitle: existing == null
+                            ? null
+                            : Text(
+                                l10n.storyAlreadyIn(
+                                  lifeEventLabel(
+                                    l10n,
+                                    existing,
+                                    locale,
+                                    sex: cat.sex,
+                                  ),
                                 ),
                               ),
-                            ),
-                      onTap: () => Navigator.of(context).pop(t),
-                    );
-                  },
-                ),
-            ],
+                        onTap: () => Navigator.of(context).pop(t),
+                      );
+                    },
+                  ),
+              ],
+            ),
           ),
         ),
       );

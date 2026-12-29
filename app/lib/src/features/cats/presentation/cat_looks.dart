@@ -7,32 +7,6 @@ import '../domain/cat.dart';
 import '../domain/cat_traits.dart';
 import 'cats_controller.dart';
 
-/// On the cat card: a quiet line with what is known of the cat ("Female ·
-/// short hair · tabby"), and nothing when nothing is. It is edited with
-/// [editCat].
-class CatLooksLine extends StatelessWidget {
-  const CatLooksLine({super.key, required this.cat});
-
-  final Cat cat;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final line = catLooksSummary(l10n, cat.sex, cat.hair, cat.colour);
-    if (line == null) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-      child: Text(
-        line,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-}
-
 /// A sheet with the name, then Sex, Hair and Colour as choice chips, each
 /// with "Not sure" selected until something is chosen. A choice is saved at
 /// once; the trimmed name is saved when the sheet closes, however it closes,

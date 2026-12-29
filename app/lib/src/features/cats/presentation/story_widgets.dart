@@ -15,19 +15,18 @@ import '../domain/partial_date.dart';
 import 'cats_controller.dart';
 import 'story_actions.dart';
 
-/// On the cat card, above the timeline: the "Story" heading with its Add
-/// button (unless [readOnly], as for an admin) and the quiet notices:
-/// conflicts to check, "Seen on 12 Nov. Found?" and the ear-tip offer.
-/// Notices that ask something are hidden when read only, and so is the
-/// heading when there is no story at all.
-class StorySection extends ConsumerWidget {
+/// On the cat card, above the timeline: the "Story" heading and the quiet
+/// notices: conflicts to check, "Seen on 12 Nov. Found?" and the ear-tip
+/// offer. Notices that ask something are hidden when [readOnly], as for an
+/// admin, and so is the heading when there is no story at all.
+class StorySection extends StatelessWidget {
   const StorySection({super.key, required this.cat, this.readOnly = false});
 
   final Cat cat;
   final bool readOnly;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final life = cat.life;
@@ -35,34 +34,13 @@ class StorySection extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.storyHeading,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                ),
-                if (!readOnly)
-                  Tooltip(
-                    message: l10n.storyAdd,
-                    child: TextButton.icon(
-                      onPressed: () => addToStory(context, ref, cat),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.add),
-                    ),
-                  ),
-              ],
-            ),
+          Semantics(
+            header: true,
+            child: Text(l10n.storyHeading, style: theme.textTheme.titleMedium),
           ),
           if (life.conflicts.isNotEmpty) ConflictNotice(life: life),
           if (!readOnly && life.nudge != null)
@@ -266,7 +244,7 @@ class StoryEventCard extends StatelessWidget {
     final label = lifeEventLabel(l10n, event, locale, sex: sex);
     final hood = event.place?.neighbourhood;
     return SizedBox(
-      width: 148,
+      width: 176,
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(catRadius),
@@ -281,17 +259,24 @@ class StoryEventCard extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    lifeTypeIcon(event.type),
-                    size: 22,
-                    color: scheme.onSurfaceVariant,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        lifeTypeIcon(event.type),
+                        size: 20,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(label, style: theme.textTheme.labelLarge),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(label, style: theme.textTheme.labelLarge),
                   if (hood != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
@@ -328,7 +313,7 @@ class StoryEventCard extends StatelessWidget {
                     ),
                   const Spacer(),
                   Padding(
-                    padding: const EdgeInsets.only(top: 6),
+                    padding: const EdgeInsets.only(top: 4),
                     child: Text(
                       l10n.storyYouRecorded,
                       style: theme.textTheme.bodySmall?.copyWith(

@@ -242,7 +242,7 @@ void main() {
       await tester.tap(find.text('Ciccio'));
       await tester.pumpAndSettle();
       expect(find.text('Neutered in 2021'), findsOneWidget);
-      await tester.tap(find.byTooltip('Add to story'));
+      await tester.tap(addToStoryButton);
       await tester.pumpAndSettle();
       expect(find.text('Neutered'), findsOneWidget);
       expect(find.text('Sterilised'), findsNothing);
@@ -258,7 +258,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Luna'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Añadir a su historia'));
+      await tester.tap(addToStoryButton);
       await tester.pumpAndSettle();
       expect(find.text('Esterilizada'), findsOneWidget);
       expect(find.text('Salud'), findsOneWidget);
@@ -391,7 +391,7 @@ void main() {
       await pumpApp(tester, cats: repo);
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.byTooltip('Add to story'));
+      await tester.tap(addToStoryButton);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Health'));
       await tester.pumpAndSettle();
@@ -430,7 +430,7 @@ void main() {
       await pumpApp(tester, cats: repo);
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.byTooltip('Add to story'));
+      await tester.tap(addToStoryButton);
       await tester.pumpAndSettle();
       // No "already in the story" for a repeatable type.
       expect(find.textContaining('Already in the story'), findsNothing);
@@ -495,7 +495,7 @@ void main() {
       await pumpApp(tester, cats: repo, locale: const Locale('es'));
       await tester.pump();
       await openCard(tester, 'Ninja');
-      await tester.tap(find.byTooltip('Añadir a su historia'));
+      await tester.tap(addToStoryButton);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Salud'));
       await tester.pumpAndSettle();
