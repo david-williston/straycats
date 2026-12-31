@@ -69,13 +69,14 @@ const setActiveResult = (element) => {
 
 const PREVIEW_LENGTH = 180;
 
-// Lowercase and strip accents so "opinion" matches "opinión". Returns the folded
+// Lowercase and strip accents so "opinion" matches "opinión" (and "dan meo" matches "đàn mèo":
+// đ is a letter of its own, not d plus an accent). Returns the folded
 // string plus a map from each folded index back to the original string index.
 const fold = (text) => {
     let folded = '';
     const map = [];
     for (let i = 0; i < text.length; i++) {
-        const f = text[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        const f = text[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace('đ', 'd');
         for (let j = 0; j < f.length; j++) {
             folded += f[j];
             map.push(i);
@@ -83,6 +84,9 @@ const fold = (text) => {
     }
     return { folded, map };
 };
+
+// The same folding for a whole string: what Fuse searches, so accents don't matter there either.
+const foldText = (text) => (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('đ', 'd');
 
 const queryTerms = (query) => [...new Set(fold(query).folded.split(/\s+/).filter((t) => t.length > 1))];
 
@@ -215,7 +219,7 @@ const performSearch = () => {
     }
 
     const searchOptions = params.fuseOpts?.limit ? { limit: params.fuseOpts.limit } : undefined;
-    const results = searchOptions ? fuse.search(query, searchOptions) : fuse.search(query);
+    const results = searchOptions ? fuse.search(foldText(query), searchOptions) : fuse.search(foldText(query));
     renderResults(results, query);
 };
 
@@ -235,7 +239,7 @@ const initSearch = async () => {
 
         const data = await response.json();
         if (data) {
-            fuse = new Fuse(data, buildFuseOptions());
+            fuse = new Fuse(data, { ...buildFuseOptions(), getFn: (item, path) => foldText(item[path]) });
         }
     } catch (error) {
         console.error(error);
