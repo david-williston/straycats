@@ -30,8 +30,10 @@
       {{- with .body }}
       <details class="git-commit-body">
         <summary>{{ i18n "history_details" }}</summary>
-        {{- /* Escape "{{<" / "{{%" so shortcode names in commit messages render as text */}}
-        {{ . | replaceRE `\{\{([<%])` "&#123;&#123;$1" | markdownify }}
+        {{- /* Escape "{{<" / "{{%" so shortcode names in commit messages render as text, and carry
+               every "<" past Markdown as a placeholder so tag names show instead of being dropped */}}
+        {{- $body := . | replaceRE `\{\{([<%])` "&#123;&#123;$1" }}
+        {{ replace (replace $body "<" "\uE000" | markdownify) "\uE000" "&lt;" | safeHTML }}
       </details>
       {{- end }}
     </li>
