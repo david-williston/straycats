@@ -2,7 +2,7 @@
 title: "Datos abiertos y tecnología"
 slug: "datos-abiertos-y-tecnologia"
 date: 2026-10-03
-updated: 2026-11-13
+updated: 2026-12-31
 weight: 700
 tags: ["codigo-abierto", "tecnologia", "datos"]
 summary: "Ideas sobre cómo podría construirse y alojarse la app, y cómo mantenerla como proyecto sin fines de lucro."
@@ -15,7 +15,7 @@ question: "¿App, página web o algo más sencillo? ¿Qué funcionaría de verda
 código](/posts/all-talk-no-code/), una primera app muy sencilla está
 [en construcción](/app/). Estas son las condiciones que espero:*
 
-- **Código abierto**, con una licencia permisiva o copyleft (por decidir).
+- **Código abierto**, con la licencia [AGPL-3.0](https://github.com/david-williston/straycats/blob/main/LICENSE).
 - **Pensada primero para el celular**: la mayoría de los avistamientos ocurren en la calle;
   una app multiplataforma o una Progressive Web App (PWA) podría cubrir iOS y Android.
 - **Conjuntos de datos abiertos y anonimizados** para investigadores y gobiernos locales que
@@ -42,7 +42,6 @@ La app habla inglés y español, y puedes entrar con Google. Los gatos de cada p
 ## Preguntas abiertas
 
 - ¿Primero una app nativa, un framework multiplataforma o una PWA?
-- ¿Qué licencia: MIT, Apache-2.0, AGPL?
 - ¿Cuánto puede pasar en el propio celular (reconocer a un gato, compararlo), para que salgan menos datos de él?
 - ¿Cómo debería gobernarse y financiarse el proyecto a largo plazo?
 - ¿Eres desarrollador o diseñador y te gustaría ayudar? [¡Salúdame!](/feedback/)
