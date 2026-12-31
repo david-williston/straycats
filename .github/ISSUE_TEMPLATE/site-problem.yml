@@ -33,7 +33,8 @@ body:
       options:
         - English
         - Español
-        - Both
+        - Tiếng Việt
+        - More than one
     validations:
       required: false
   - type: textarea

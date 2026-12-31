@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Build the printable paper collar templates (4 PDFs, one page each).
+"""Build the printable paper collar templates (6 PDFs, one page each).
 
-Plain Python 3, no packages: it writes the PDF by hand using the standard
-Helvetica fonts, which every PDF viewer and printer already has, so the
+English and Spanish need plain Python 3, no packages: the PDF is written by hand using
+the standard Helvetica fonts, which every PDF viewer and printer already has, so the
 output prints the same everywhere.
+
+Those fonts have no Vietnamese letters, so the Vietnamese PDFs carry a small subset of
+Arimo (Apache License 2.0, same widths as Helvetica). Building them needs the `fontTools`
+package and the two font files in FONTS; without them, those PDFs are skipped.
 
     python3 scripts/paper-collar-template.py
 
 Output goes to content/ideas/paper-collar/. Edit the TEXT dict to change wording.
 """
 import os
+import zlib
 
 MM = 72 / 25.4
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content", "ideas", "paper-collar")
@@ -23,6 +28,7 @@ OVERLAP = 30       # mm, shaded overlap zone
 # QR codes: generated once with the Python `segno` package (error correction M,
 # automatic mask) and pasted here, so this script needs no packages. Each string is
 # one row of modules, 1 = dark. They point at permanent landing pages: never move them.
+# (The Vietnamese one came from a small encoder that reproduces the other two exactly.)
 QR = {
     "en": dict(url="https://straycats.love/c/", module=0.64, rows=[
         "1111111010101010101111111",
@@ -82,6 +88,37 @@ QR = {
         "10000010010010110011011101101",
         "11111110110010000111110111000",
     ]),
+    "vi": dict(url="https://straycats.love/vi/c/", module=0.6, rows=[
+        "11111110110000011111001111111",
+        "10000010100100110010001000001",
+        "10111010011001110011101011101",
+        "10111010110000001100001011101",
+        "10111010001101000111001011101",
+        "10000010001110100111001000001",
+        "11111110101010101010101111111",
+        "00000000110001100101000000000",
+        "10110111000101101111101001011",
+        "10100101010110011111101110001",
+        "01011111000100110100001000110",
+        "00011100101001110010111000001",
+        "00101111110000001111000001100",
+        "00011100110011000001001000111",
+        "01011111100000100111001010111",
+        "00100001001111010000101010010",
+        "10000010110100000011110011010",
+        "01011100101001000000100101110",
+        "10000110100010000110010010100",
+        "00110100101100011111010000100",
+        "01010111100011010100111111100",
+        "00000000100111110110100011111",
+        "11111110101111001011101011010",
+        "10000010110010001011100011001",
+        "10111010011110110010111110101",
+        "10111010100110101101010011010",
+        "10111010111011011001010100101",
+        "10000010001110101011100101010",
+        "11111110100100010101100101010",
+    ]),
 }
 QUIET = 4          # modules of clear space kept around each code
 
@@ -120,6 +157,23 @@ TEXT = {
         phone="Teléfono:", catid="ID del gato:", catid_w=19, tape="cinta aquí",
         footer="Gratis en straycats.love  ·  No para gatitos ni gatos nerviosos",
     ),
+    "vi": dict(
+        title="Vòng cổ giấy cho mèo vô chủ thân thiện",
+        disclaimer="Vòng cổ chưa được thử nghiệm. Bạn tự chịu rủi ro khi dùng.",
+        steps=[
+            ["1. In trên giấy in thường, không dùng bìa cứng. Cắt theo các đường nét đứt."],
+            ["2. Viết số điện thoại của bạn lên dải giấy. Quét mã, hoặc vào straycats.love/vi/c, để tìm hiểu thêm.",
+             "    Nếu chú mèo có trong ứng dụng StrayCats, hãy viết ID của chú mèo lên dải giấy."],
+            ["3. Chỉ dùng cho mèo thân thiện mà bạn có thể chạm vào và giữ dễ dàng. Tuyệt đối không dùng cho mèo nhút nhát, căng thẳng, mèo hoang (sợ người) hay mèo con."],
+            ["4. Quấn lỏng quanh cổ: phải luồn được hai ngón tay vào dưới vòng một cách dễ dàng."],
+            ["5. Chồng hai đầu lên nhau và dán bằng đúng một miếng băng keo nhỏ, giấy dính vào giấy. Đừng bao giờ dán băng keo kín cả vòng: giấy thường có lẽ sẽ rách nếu vòng bị mắc,",
+             "    nhưng băng keo khiến giấy không rách được. Không để băng keo dính vào lông."],
+            ["6. Để ý chú mèo, và tháo vòng ra nếu chú mèo thấy khó chịu."],
+        ],
+        question="Đây có phải mèo của bạn không? Hãy gọi cho mình nhé.",
+        phone="Điện thoại:", catid="ID của mèo:", catid_w=18, tape="dán ở đây",
+        footer="Miễn phí tại straycats.love  ·  Không dùng cho mèo con, mèo nhút nhát hay căng thẳng",
+    ),
 }
 
 FILES = [
@@ -127,7 +181,13 @@ FILES = [
     ("en", "letter", "paper-collar-template-letter.pdf"),
     ("es", "a4", "plantilla-collar-de-papel-a4.pdf"),
     ("es", "letter", "plantilla-collar-de-papel-carta.pdf"),
+    ("vi", "a4", "mau-vong-co-giay-a4.pdf"),
+    ("vi", "letter", "mau-vong-co-giay-letter.pdf"),
 ]
+
+# Fonts to embed, regular then bold, for languages the standard fonts can't write.
+FONT_DIR = os.path.expanduser("~/Library/Fonts")
+FONTS = {"vi": ("Arimo for Powerline.ttf", "Arimo Bold for Powerline.ttf")}
 
 
 def esc(s):
@@ -135,16 +195,88 @@ def esc(s):
     return b.replace(b"\\", b"\\\\").replace(b"(", b"\\(").replace(b")", b"\\)")
 
 
+class EmbeddedFont:
+    """A TrueType font cut down to the letters in `chars`, for a Type0 / Identity-H font."""
+
+    def __init__(self, path, chars, name):
+        import io
+        from fontTools import subset, ttLib
+
+        font = ttLib.TTFont(path, recalcTimestamp=False)
+        fs_type = font["OS/2"].fsType
+        if fs_type & 0x0F == 2 or fs_type & 0x0300:  # restricted, no subsetting, or bitmaps only
+            raise SystemExit(f"{path}: the font's licence (fsType {fs_type}) doesn't allow embedding a subset")
+        missing = sorted(set(chars) - {chr(c) for c in font.getBestCmap()})
+        if missing:
+            raise SystemExit(f"{path}: no glyph for {missing}")
+        options = subset.Options(layout_features=[], name_IDs=[0, 13, 14], notdef_outline=True)
+        options.drop_tables += ["GPOS", "GSUB", "GDEF", "DSIG", "FFTM"]
+        cutter = subset.Subsetter(options)
+        cutter.populate(text="".join(chars))
+        cutter.subset(font)
+        buf = io.BytesIO()
+        font.save(buf)
+        self.data = buf.getvalue()
+        self.name = name
+        self.gid = {chr(c): font.getGlyphID(g) for c, g in font.getBestCmap().items()}
+        k = 1000 / font["head"].unitsPerEm
+        self.widths = [round(font["hmtx"][g][0] * k) for g in font.getGlyphOrder()]
+        head, hhea = font["head"], font["hhea"]
+        self.bbox = [round(v * k) for v in (head.xMin, head.yMin, head.xMax, head.yMax)]
+        self.ascent, self.descent = round(hhea.ascent * k), round(hhea.descent * k)
+
+    def show(self, s):
+        return b"<" + "".join(f"{self.gid[c]:04X}" for c in s).encode() + b">"
+
+    def objects(self, first, bold):
+        """The PDF objects after the Type0 font itself, numbered from `first`."""
+        pairs = "".join(f"<{g:04X}> <{ord(c):04X}>\n" for c, g in sorted(self.gid.items(), key=lambda p: p[1]))
+        cmap = ("/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n"
+                "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n"
+                "/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n"
+                "1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n"
+                + "".join(f"{len(chunk)} beginbfchar\n" + "\n".join(chunk) + "\nendbfchar\n"
+                          for chunk in chunks(pairs.splitlines(), 100))
+                + "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend").encode()
+        packed = zlib.compress(self.data, 9)
+        return [
+            f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{self.name} /CIDToGIDMap /Identity "
+            f"/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> "
+            f"/FontDescriptor {first + 1} 0 R /DW 0 /W [0 [{' '.join(map(str, self.widths))}]] >>".encode(),
+            f"<< /Type /FontDescriptor /FontName /{self.name} /Flags 32 /FontBBox [{' '.join(map(str, self.bbox))}] "
+            f"/ItalicAngle 0 /Ascent {self.ascent} /Descent {self.descent} /CapHeight 716 "
+            f"/StemV {140 if bold else 88} /FontFile2 {first + 2} 0 R >>".encode(),
+            b"<< /Length %d /Length1 %d /Filter /FlateDecode >>\nstream\n" % (len(packed), len(self.data))
+            + packed + b"\nendstream",
+            b"<< /Length %d >>\nstream\n" % len(cmap) + cmap + b"\nendstream",
+        ]
+
+
+def chunks(items, n):
+    return [items[i:i + n] for i in range(0, len(items), n)]
+
+
+def load_fonts(lang):
+    """(regular, bold) to embed for this language, or None for the standard Helvetica."""
+    if lang not in FONTS:
+        return None
+    t = TEXT[lang]
+    chars = sorted(set("".join([v for v in t.values() if isinstance(v, str)] + sum(t["steps"], []) + ["straycats.love"])))
+    return tuple(EmbeddedFont(os.path.join(FONT_DIR, f), chars, name)
+                 for f, name in zip(FONTS[lang], ("STRAYC+Arimo", "STRAYC+Arimo-Bold")))
+
+
 class Page:
-    def __init__(self):
+    def __init__(self, fonts=None):
         self.ops = []
+        self.fonts = fonts
 
     def raw(self, s):
         self.ops.append(s.encode() if isinstance(s, str) else s)
 
     def text(self, x, y, s, size, bold=False, gray=0):
-        self.ops.append(f"BT /{'F2' if bold else 'F1'} {size} Tf {gray} g {x*MM:.2f} {y*MM:.2f} Td (".encode()
-                        + esc(s) + b") Tj ET")
+        self.ops.append(f"BT /{'F2' if bold else 'F1'} {size} Tf {gray} g {x*MM:.2f} {y*MM:.2f} Td ".encode()
+                        + (self.fonts[bold].show(s) if self.fonts else b"(" + esc(s) + b")") + b" Tj ET")
 
     def line(self, x1, y1, x2, y2, w=0.6, dash=None, gray=0):
         d = f"[{dash[0]*MM:.2f} {dash[1]*MM:.2f}] 0 d" if dash else "[] 0 d"
@@ -192,11 +324,11 @@ class Page:
         self.line(x + 0.8, y - 0.6, x + 5, y + 0.9, w=0.6)
 
 
-def build(lang, size):
+def build(lang, size, fonts=None):
     t = TEXT[lang]
     q = QR[lang]
     W, H = SIZES[size]
-    p = Page()
+    p = Page(fonts)
     p.rect_fill(0, 0, W, H, 1)  # white page, so previews aren't transparent
     left, right = MARGIN, W - MARGIN
     L = right - left
@@ -245,7 +377,7 @@ def build(lang, size):
     return W, H, b"\n".join(p.ops), n
 
 
-def write_pdf(path, W, H, stream):
+def write_pdf(path, W, H, stream, fonts=None):
     objs = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -255,6 +387,12 @@ def write_pdf(path, W, H, stream):
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
     ]
+    if fonts:
+        for i, font in enumerate(fonts):
+            first = len(objs) + 1
+            objs[4 + i] = (f"<< /Type /Font /Subtype /Type0 /BaseFont /{font.name} /Encoding /Identity-H "
+                           f"/DescendantFonts [{first} 0 R] /ToUnicode {first + 3} 0 R >>").encode()
+            objs += font.objects(first, bold=i == 1)
     out = bytearray(b"%PDF-1.4\n")
     offs = []
     for i, o in enumerate(objs, 1):
@@ -271,6 +409,11 @@ def write_pdf(path, W, H, stream):
 
 if __name__ == "__main__":
     for lang, size, name in FILES:
-        W, H, stream, n = build(lang, size)
-        write_pdf(os.path.join(OUT, name), W, H, stream)
+        try:
+            fonts = load_fonts(lang)
+        except (ImportError, OSError) as error:
+            print(f"{name}: skipped ({error})")
+            continue
+        W, H, stream, n = build(lang, size, fonts)
+        write_pdf(os.path.join(OUT, name), W, H, stream, fonts)
         print(f"{name}: {n} strips, {W - 2*MARGIN:.0f} x {STRIP_H} mm")

@@ -6,7 +6,7 @@ ShowToc: true
 ShowReadingTime: false
 ShowPostNavLinks: false
 comments: false
-updated: 2026-11-05
+updated: 2026-12-31
 ---
 
 Si tienes una clínica, un refugio o un grupo de rescate y quieres mostrar que apoyas a los gatos, puedes
@@ -63,7 +63,7 @@ Agrégalas a la etiqueta `<straycats-card>`, por ejemplo `<straycats-card lang="
 
 | Opción | Valores | Predeterminado |
 |---|---|---|
-| `lang` | `en` o `es` | el idioma de tu página, o `en` |
+| `lang` | `en`, `es` o `vi` | el idioma de tu página, o `en` |
 | `variant` | `card` (logo, descripción y enlace), `medium` (más pequeña, siempre en horizontal, pensada para teléfonos y columnas angostas) o `compact` (una línea) | `card` |
 | `theme` | `light`, `dark` o `auto` (sigue el dispositivo del visitante) | `auto` |
 

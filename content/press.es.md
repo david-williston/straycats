@@ -6,7 +6,7 @@ ShowToc: true
 ShowReadingTime: false
 ShowPostNavLinks: false
 comments: false
-updated: 2026-11-07
+updated: 2026-12-31
 ---
 
 ¿Vas a escribir sobre StrayCats, o sobre las personas que cuidan gatos? Aquí tienes el
@@ -36,7 +36,7 @@ foto?
   cuidan a los gatos.
 - **Dedicado a [Saibo](/saibo/),** mi gato durante dieciséis años, que murió en Puerto
   Escondido en septiembre de 2026. El gato del logo es Saibo.
-- **Idiomas:** inglés y español.
+- **Idiomas:** inglés, español y vietnamita.
 
 Para saber más, mira [Acerca de](/about/) o escucha la
 [introducción en audio de 90 segundos](/about/#escucha-la-idea).

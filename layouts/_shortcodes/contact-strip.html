@@ -3,8 +3,10 @@
 {{- $c := site.Params.contact | default dict -}}
 {{- $items := slice -}}
 {{- with site.Params.feedbackEmail }}{{ $items = $items | append (printf `<a href="mailto:%s">%s</a>` . (i18n "contact_email")) }}{{ end -}}
-{{- with $c.telegramURL }}{{ $items = $items | append (printf `<a href="%s" rel="noopener">%s</a>` . (i18n "contact_telegram")) }}{{ end -}}
-{{- with $c.whatsappURL }}{{ $items = $items | append (printf `<a href="%s" rel="noopener">%s</a>` . (i18n "contact_whatsapp")) }}{{ end -}}
+{{- $telegram := "" }}{{ with $c.telegramURL }}{{ $telegram = printf `<a href="%s" rel="noopener">%s</a>` . (i18n "contact_telegram") }}{{ end -}}
+{{- $whatsapp := "" }}{{ with $c.whatsappURL }}{{ $whatsapp = printf `<a href="%s" rel="noopener">%s</a>` . (i18n "contact_whatsapp") }}{{ end -}}
+{{- /* params.contact.whatsappFirst: a language can list WhatsApp before Telegram */ -}}
+{{- range cond ($c.whatsappFirst | default false) (slice $whatsapp $telegram) (slice $telegram $whatsapp) }}{{ with . }}{{ $items = $items | append . }}{{ end }}{{ end -}}
 {{- with $c.githubIssueURL }}{{ $items = $items | append (printf `<a href="%s" rel="noopener">%s</a>` . (i18n "contact_github")) }}{{ end -}}
 {{- if .Get "involve" }}{{ with site.GetPage "/involve" }}{{ $items = $items | append (printf `<a href="%s">%s</a>` .RelPermalink (i18n "contact_involve")) }}{{ end }}{{ end -}}
 <span class="contact-strip">{{ delimit $items " · " | safeHTML }}</span>

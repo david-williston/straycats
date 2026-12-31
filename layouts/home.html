@@ -1,5 +1,5 @@
-{{- /* StrayCats home page (/ and /es/). Replaces PaperMod's list for the home page only.
-  All visitor-facing text is in i18n/en.yaml and i18n/es.yaml (keys starting with home_).
+{{- /* StrayCats home page (/, /es/ and /vi/). Replaces PaperMod's list for the home page only.
+  All visitor-facing text is in i18n/ (keys starting with home_).
   Styles: assets/css/extended/home.css. Links resolve per language with site.GetPage. */ -}}
 {{- define "main" }}
 {{- $about := site.GetPage "/about" }}
@@ -97,7 +97,8 @@
         </p>
       </li>
       {{- end }}
-      {{- with $about }}{{ with .Resources.Get (printf "brief-%s.m4a" site.Language.Lang) }}
+      {{- /* The audio introduction in the page's language, or in English when there is none */}}
+      {{- with $about }}{{ with or (.Resources.Get (printf "brief-%s.m4a" site.Language.Lang)) (.Resources.Get "brief-en.m4a") }}
       <li class="home-card home-card-listen">
         <h3>{{ i18n "home_listen_title" }}</h3>
         <p>{{ i18n "home_listen_text" }}</p>

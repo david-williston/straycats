@@ -3,7 +3,7 @@ title: StrayCats
 theme: PaperMod
 
 defaultContentLanguage: en
-defaultContentLanguageInSubdir: false   # English at /, Spanish at /es/
+defaultContentLanguageInSubdir: false   # English at /, Spanish at /es/, Vietnamese at /vi/
 
 enableRobotsTXT: true
 buildDrafts: false
@@ -154,6 +154,37 @@ languages:
         - {identifier: involve, name: Cómo ayudar, url: como-ayudar/, weight: 40}
         - identifier: search
           name: Buscar
+          url: search/
+          weight: 50
+          pre: '<svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
+
+  vi:
+    label: Tiếng Việt
+    locale: vi-vn
+    weight: 3
+    params:
+      shortDateFormat: ":date_medium"   # dates on the home page's app photos ("29 thg 12, 2026"); default "2 Jan 2006"
+      contact:
+        whatsappFirst: true   # list WhatsApp before Telegram, which is restricted in Vietnam
+      card:
+        title: "StrayCats"
+        cta: "Tìm hiểu về dự án"
+        tagline: "Một dự án mã nguồn mở, phi lợi nhuận, để việc chăm sóc mèo dễ dàng hơn."
+        compactText: "Ủng hộ dự án StrayCats"
+      description: "Một dự án mã nguồn mở, phi lợi nhuận, lớn lên từng ngày một cách công khai, để việc chăm sóc mèo dễ dàng hơn bằng cách cho bất kỳ ai cũng có thể xem câu chuyện của một chú mèo: mèo của bạn, mèo nhà hàng xóm, mèo vô chủ, mèo mới nhận nuôi hay mèo bị bỏ lại."
+      editPost:
+        Text: "Đề xuất chỉnh sửa"
+      footer:
+        text: "Làm bằng cả tấm lòng, cho những người chăm sóc mèo. Dành tặng [Saibo](/saibo/), 2010–2026. · [Có gì mới](/whats-new/) · [Báo chí](/press/) {{< site-version >}} · {{< contact-strip involve=true >}}"
+    menus:
+      main:
+        - {identifier: about, name: Giới thiệu, url: gioi-thieu/, weight: 10}
+        - {identifier: ideas, name: Ý tưởng, url: ideas/, weight: 30}
+        - {identifier: posts, name: Câu chuyện, url: posts/, weight: 20}
+        - {identifier: whatsnew, name: Có gì mới, url: co-gi-moi/, weight: 35}
+        - {identifier: involve, name: Tham gia, url: tham-gia/, weight: 40}
+        - identifier: search
+          name: Tìm kiếm
           url: search/
           weight: 50
           pre: '<svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'

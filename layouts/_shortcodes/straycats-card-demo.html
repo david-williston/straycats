@@ -1,4 +1,5 @@
-{{- /* Live StrayCats supporter card, exactly as partners embed it (see content/embed.md). Optional: lang="es". */ -}}
+{{- /* Live StrayCats supporter card, exactly as partners embed it (see content/embed.md). Optional: lang="es" or lang="vi". */ -}}
 {{- $lang := .Get "lang" | default "en" -}}
-<straycats-card lang="{{ $lang }}"><a href="{{ if eq $lang "es" }}https://straycats.love/es/{{ else }}https://straycats.love/{{ end }}">{{ if eq $lang "es" }}Proyecto StrayCats{{ else }}StrayCats project{{ end }}</a></straycats-card>
+{{- $text := index (dict "es" "Proyecto StrayCats" "vi" "Dự án StrayCats") $lang | default "StrayCats project" -}}
+<straycats-card lang="{{ $lang }}"><a href="https://straycats.love/{{ if ne $lang "en" }}{{ $lang }}/{{ end }}">{{ $text }}</a></straycats-card>
 <script src="https://straycats.love/card.js" async></script>

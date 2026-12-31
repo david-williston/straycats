@@ -1,7 +1,8 @@
 {{- /* Contact buttons: Email, Telegram, WhatsApp, GitHub (and optionally the chat).
   Called by the contact-channels shortcode and the reply box (comments.html).
   Args (dict): subject (email subject), text (message prefilled where the platform supports it),
-  chat (bool: add the "book a chat" link). Addresses and handles come from params.feedbackEmail and params.contact. */ -}}
+  chat (bool: add the "book a chat" link). Addresses and handles come from params.feedbackEmail and params.contact.
+  A language can set params.contact.whatsappFirst to list WhatsApp before Telegram. */ -}}
 {{- $c := site.Params.contact | default dict -}}
 {{- $email := site.Params.feedbackEmail -}}
 {{- $text := replace (urlquery (.text | default "")) "+" "%20" -}}
@@ -10,11 +11,16 @@
   {{- with $email }}
   <a class="contact-button" href="{{ printf "mailto:%s%s" . (cond (ne $subject "") (printf "?subject=%s" $subject) "") | safeURL }}">{{ i18n "contact_email" }}</a>
   {{- end }}
+  {{- range cond ($c.whatsappFirst | default false) (slice "whatsapp" "telegram") (slice "telegram" "whatsapp") }}
+  {{- if eq . "telegram" }}
   {{- with $c.telegramURL }}
   <a class="contact-button contact-button-alt" href="{{ printf "%s%s" . (cond (ne $text "") (printf "?text=%s" $text) "") | safeURL }}" target="_blank" rel="noopener" {{ with $c.telegramHandle }}title="{{ . }}"{{ end }}>{{ i18n "contact_telegram" }}<span class="sr-only"> {{ i18n "opens_new_tab" }}</span></a>
   {{- end }}
+  {{- else }}
   {{- with $c.whatsappURL }}
   <a class="contact-button contact-button-alt" href="{{ printf "%s%s" . (cond (ne $text "") (printf "?text=%s" $text) "") | safeURL }}" target="_blank" rel="noopener" {{ with $c.whatsappNumber }}title="{{ . }}"{{ end }}>{{ i18n "contact_whatsapp" }}<span class="sr-only"> {{ i18n "opens_new_tab" }}</span></a>
+  {{- end }}
+  {{- end }}
   {{- end }}
   {{- with $c.githubIssueURL }}
   <a class="contact-button contact-button-alt" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "contact_github" }}<span class="sr-only"> {{ i18n "opens_new_tab" }}</span></a>

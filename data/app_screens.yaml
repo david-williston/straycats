@@ -1,23 +1,24 @@
-# Spanish captions and alt text for the app screenshots (layouts/_partials/app-shot-caption.html),
-# keyed by screenshot number. English comes from the filename description. Add a line for each new
-# screenshot, or the Spanish page falls back to the English filename.
-"0001": {es: "La primera versión"}
-"0002": {es: "Los gatos ya tienen nombre"}
-"0003": {es: "¿Quién es este gato?"}
-"0004": {es: "La historia de Ninja"}
-"0005": {es: "Elegir el idioma"}
-"0006": {es: "La historia de Ninja en español"}
-"0007": {es: "Editar un encuentro"}
-"0008": {es: "La vista de administración"}
-"0009": {es: "Una pantalla de inicio más cálida"}
-"0010": {es: "Notas en la ficha de Ninja"}
-"0011": {es: "Vistos por el barrio"}
-"0012": {es: "Compartir la ficha de un gato"}
-"0013": {es: "Un posible conflicto en la historia de un gato"}
-"0014": {es: "Una anotación de salud"}
-"0015": {es: "La pantalla de inicio de sesión"}
-"0016": {es: "La pantalla de inicio de sesión, con el logo"}
-"0017": {en: "Lucia's photos on a film strip", es: "Las fotos de Lucia en una tira de película"}
-"0018": {en: "A card to share a cat: you choose what goes on it", es: "Una tarjeta para compartir un gato: tú eliges qué lleva"}
-"0019": {en: "A card for a missing cat (an example: Lucia isn't missing)", es: "Una tarjeta para un gato perdido (un ejemplo: Lucia no está perdida)"}
-"0020": {en: "A card for when a cat is found (an example)", es: "Una tarjeta para cuando aparece un gato (un ejemplo)"}
+# Spanish (es) and Vietnamese (vi) captions and alt text for the app screenshots
+# (layouts/_partials/app-shot-caption.html), keyed by screenshot number. English comes from the
+# filename description. Add a line with both for each new screenshot, or those pages fall back to
+# the English filename.
+"0001": {es: "La primera versión", vi: "Phiên bản đầu tiên"}
+"0002": {es: "Los gatos ya tienen nombre", vi: "Những chú mèo đã có tên"}
+"0003": {es: "¿Quién es este gato?", vi: "Chú mèo này là ai?"}
+"0004": {es: "La historia de Ninja", vi: "Câu chuyện của Ninja"}
+"0005": {es: "Elegir el idioma", vi: "Chọn ngôn ngữ"}
+"0006": {es: "La historia de Ninja en español", vi: "Câu chuyện của Ninja bằng tiếng Tây Ban Nha"}
+"0007": {es: "Editar un encuentro", vi: "Sửa một lần gặp"}
+"0008": {es: "La vista de administración", vi: "Màn hình quản trị"}
+"0009": {es: "Una pantalla de inicio más cálida", vi: "Màn hình chính ấm áp hơn"}
+"0010": {es: "Notas en la ficha de Ninja", vi: "Ghi chú trên thẻ của Ninja"}
+"0011": {es: "Vistos por el barrio", vi: "Những lần được thấy quanh xóm"}
+"0012": {es: "Compartir la ficha de un gato", vi: "Chia sẻ thẻ của một chú mèo"}
+"0013": {es: "Un posible conflicto en la historia de un gato", vi: "Một điểm có thể mâu thuẫn trong câu chuyện của một chú mèo"}
+"0014": {es: "Una anotación de salud", vi: "Một ghi chép về sức khỏe"}
+"0015": {es: "La pantalla de inicio de sesión", vi: "Màn hình đăng nhập"}
+"0016": {es: "La pantalla de inicio de sesión, con el logo", vi: "Màn hình đăng nhập, có logo"}
+"0017": {en: "Lucia's photos on a film strip", es: "Las fotos de Lucia en una tira de película", vi: "Ảnh của Lucia trên một dải phim"}
+"0018": {en: "A card to share a cat: you choose what goes on it", es: "Una tarjeta para compartir un gato: tú eliges qué lleva", vi: "Tấm thẻ để chia sẻ một chú mèo: bạn chọn nội dung trên thẻ"}
+"0019": {en: "A card for a missing cat (an example: Lucia isn't missing)", es: "Una tarjeta para un gato perdido (un ejemplo: Lucia no está perdida)", vi: "Tấm thẻ cho mèo mất tích (một ví dụ: Lucia không bị mất tích)"}
+"0020": {en: "A card for when a cat is found (an example)", es: "Una tarjeta para cuando aparece un gato (un ejemplo)", vi: "Tấm thẻ cho lúc tìm thấy mèo (một ví dụ)"}

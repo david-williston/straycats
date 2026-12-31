@@ -4,35 +4,35 @@
 - name: Carlitos
   photo: ideas/education-and-awareness/carlitos.jpg
   anchor: Top
-  coat: { en: "Grey tabby", es: "Atigrado gris" }
-  note: { en: "Skittish and not neutered. After months, finally lets me touch him.", es: "Desconfiado y sin esterilizar. Después de meses, por fin se deja tocar." }
+  coat: { en: "Grey tabby", es: "Atigrado gris", vi: "Mèo mướp xám" }
+  note: { en: "Skittish and not neutered. After months, finally lets me touch him.", es: "Desconfiado y sin esterilizar. Después de meses, por fin se deja tocar.", vi: "Nhút nhát và chưa triệt sản. Sau nhiều tháng, cuối cùng cũng cho mình chạm vào." }
 - name: Ciccio
   photo: posts/the-cat-outlives-us/black-cat.jpg
   anchor: Top
-  coat: { en: "Black", es: "Negra" }
-  note: { en: "A girl, whatever her name suggests. Curls up with Mika Ella.", es: "Es gata, aunque su nombre diga otra cosa. Se acurruca con Mika Ella." }
+  coat: { en: "Black", es: "Negra", vi: "Đen" }
+  note: { en: "A girl, whatever her name suggests. Curls up with Mika Ella.", es: "Es gata, aunque su nombre diga otra cosa. Se acurruca con Mika Ella.", vi: "Là một cô mèo, dù cái tên gợi ý điều ngược lại. Hay cuộn tròn bên Mika Ella." }
 - name: Hootie
   photo: ideas/lost-and-found/cover.jpg
-  coat: { en: "Black, with a collar", es: "Negro, con collar" }
-  note: { en: "The collar says someone's looking out for Hootie. Who?", es: "El collar dice que alguien cuida a Hootie. ¿Quién?" }
+  coat: { en: "Black, with a collar", es: "Negro, con collar", vi: "Đen, đeo vòng cổ" }
+  note: { en: "The collar says someone's looking out for Hootie. Who?", es: "El collar dice que alguien cuida a Hootie. ¿Quién?", vi: "Chiếc vòng cổ cho biết có người đang chăm lo cho Hootie. Là ai vậy?" }
 - name: Lucia
   photo: posts/the-cat-outlives-us/cover.jpg
-  coat: { en: "Calico", es: "Calicó" }
-  note: { en: "A black patch over one eye.", es: "Una mancha negra sobre un ojo." }
+  coat: { en: "Calico", es: "Calicó", vi: "Mèo tam thể" }
+  note: { en: "A black patch over one eye.", es: "Una mancha negra sobre un ojo.", vi: "Một mảng lông đen quanh một bên mắt." }
 - name: Mika Ella
   photo: about/cover.jpg
-  coat: { en: "Tabby and white", es: "Atigrada con blanco" }
-  note: { en: "Curls up with Ciccio.", es: "Se acurruca con Ciccio." }
+  coat: { en: "Tabby and white", es: "Atigrada con blanco", vi: "Mèo mướp pha trắng" }
+  note: { en: "Curls up with Ciccio.", es: "Se acurruca con Ciccio.", vi: "Hay cuộn tròn bên Ciccio." }
 - name: Mountain Lion
   photo: ideas/care-network/cover.jpg
-  coat: { en: "Orange and white", es: "Naranja con blanco" }
-  note: { en: "A nickname. Real name unknown.", es: "Un apodo. Nombre real desconocido." }
+  coat: { en: "Orange and white", es: "Naranja con blanco", vi: "Cam và trắng" }
+  note: { en: "A nickname. Real name unknown.", es: "Un apodo. Nombre real desconocido.", vi: "Một biệt danh, nghĩa là “Sư tử núi”. Chưa ai biết tên thật." }
 - name: Ninja
   photo: ideas/the-building-blocks/cover.jpg
-  coat: { en: "Orange and white", es: "Naranja con blanco" }
-  note: { en: "Not Mountain Lion, though they're easy to mix up.", es: "No es Mountain Lion, aunque es fácil confundirlos." }
+  coat: { en: "Orange and white", es: "Naranja con blanco", vi: "Cam và trắng" }
+  note: { en: "Not Mountain Lion, though they're easy to mix up.", es: "No es Mountain Lion, aunque es fácil confundirlos.", vi: "Không phải Mountain Lion, dù rất dễ nhầm hai chú mèo này." }
 - name: Tenkilo
   photo: posts/the-cat-outlives-us/sunbather.jpg
   anchor: Top
-  coat: { en: "Cream", es: "Color crema" }
-  note: { en: "Named for weighing almost ten kilos. Clearly fed somewhere else too.", es: "Se llama así porque pesa casi diez kilos. Claramente también come en otra casa." }
+  coat: { en: "Cream", es: "Color crema", vi: "Màu kem" }
+  note: { en: "Named for weighing almost ten kilos. Clearly fed somewhere else too.", es: "Se llama así porque pesa casi diez kilos. Claramente también come en otra casa.", vi: "Được đặt tên như vậy vì nặng gần mười ký. Rõ ràng là còn được cho ăn ở nơi khác nữa." }

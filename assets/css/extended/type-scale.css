@@ -17,6 +17,22 @@ body { font-size: 1.125rem; line-height: 1.65; }
 .lang-menu a { font-size: 1rem; min-height: 44px; display: inline-flex; align-items: center; }
 .logo a { font-size: 1.5rem; }
 
+/* Smaller than the site name beside them, so the logo, languages and menu still share one line */
+.logo .lang-menu a { font-size: 1rem; font-weight: 600; }
+
+/* Phones: "ES" and "VI" instead of the full names, so the logo and every language fit on one line
+   (screen readers still hear the full name, from the link's aria-label) */
+@media (max-width: 480px) {
+  .logo .logo-switches .lang-menu a { font-size: 0; min-width: 2.25rem; padding: 0; justify-content: center; }
+  .lang-menu a::before { content: attr(lang); font-size: 0.9375rem; text-transform: uppercase; }
+}
+
+/* Vietnamese stacks accents above and below the letters (Ế, ậ, ỗ): give large headings more room */
+.home .home-title:lang(vi),
+.post-title:lang(vi),
+.page-header h1:lang(vi),
+.post-content :is(h2, h3):lang(vi) { line-height: 1.35; }
+
 /* --- Footer and back-to-top ------------------------------------------- */
 .footer,
 .top-link { font-size: 1rem; line-height: 1.6; }

@@ -60,8 +60,14 @@
                 
                 {{- if (not site.Params.disableLangToggle) }}
                     {{- $lang := .Lang}}
-                    {{- /* StrayCats: link to this page's translation when it has one, else the home page. */}}
-                    {{- with or .Translations site.Home.Translations }}
+                    {{- /* StrayCats: for each other language, link to this page's translation when it has one, else that language's home page. */}}
+                    {{- $links := slice }}
+                    {{- $translations := .Translations }}
+                    {{- range site.Home.Translations }}
+                    {{- $home := . }}
+                    {{- with index (where $translations "Lang" .Lang) 0 }}{{ $links = $links | append . }}{{ else }}{{ $links = $links | append $home }}{{ end }}
+                    {{- end }}
+                    {{- with $links }}
                     {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
                     {{- if $separator }}<span class="nav-sep">|</span>{{ end }}
                     <ul class="lang-menu">

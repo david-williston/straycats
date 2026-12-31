@@ -5,7 +5,7 @@ ShowToc: true
 ShowReadingTime: false
 ShowPostNavLinks: false
 comments: false
-updated: 2026-11-07
+updated: 2026-12-31
 ---
 
 Writing about StrayCats, or about the people who care for cats? Here's the project in brief, artwork
@@ -33,7 +33,7 @@ a network of people who care about it, and meeting one took nothing more than a 
   for cats.
 - **Dedicated to [Saibo](/saibo/),** my cat of sixteen years, who died in Puerto Escondido in
   September 2026. The cat in the logo is Saibo.
-- **Languages:** English and Spanish.
+- **Languages:** English, Spanish and Vietnamese.
 
 For more, see [About](/about/), or listen to the
 [90-second audio introduction](/about/#listen-to-the-idea).

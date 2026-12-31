@@ -3,21 +3,21 @@
 # instead (the originals are large, and browsers can't show TIFF); title and note in each language.
 - file: 01_Artwork/straycats-logo-no-underline-transparent.png
   preview: images/straycats-logo.webp
-  title: { en: "Logo, transparent background", es: "Logo, fondo transparente" }
-  note: { en: "PNG, 1385 × 1152, with a white outline so it reads on light and dark backgrounds. For web pages and layouts.", es: "PNG, 1385 × 1152, con un contorno blanco para que se vea bien sobre fondos claros y oscuros. Para páginas web y diseños." }
+  title: { en: "Logo, transparent background", es: "Logo, fondo transparente", vi: "Logo, nền trong suốt" }
+  note: { en: "PNG, 1385 × 1152, with a white outline so it reads on light and dark backgrounds. For web pages and layouts.", es: "PNG, 1385 × 1152, con un contorno blanco para que se vea bien sobre fondos claros y oscuros. Para páginas web y diseños.", vi: "PNG, 1385 × 1152, có viền trắng để nhìn rõ trên cả nền sáng lẫn nền tối. Dùng cho trang web và các bản thiết kế." }
 - file: 01_Artwork/straycats-logo-no-underline-on-white.png
   preview: images/straycats-logo.webp
-  title: { en: "Logo on white", es: "Logo sobre blanco" }
-  note: { en: "PNG, 1425 × 1192.", es: "PNG, 1425 × 1192." }
+  title: { en: "Logo on white", es: "Logo sobre blanco", vi: "Logo trên nền trắng" }
+  note: { en: "PNG, 1425 × 1192.", es: "PNG, 1425 × 1192.", vi: "PNG, 1425 × 1192." }
 - file: 04_Print/straycats-logo-no-underline-on-white-300dpi.tif
   preview: images/straycats-logo.webp
-  title: { en: "Logo for print", es: "Logo para impresión" }
-  note: { en: "TIFF, 300 dpi. Prints sharply up to about 12 × 10 cm.", es: "TIFF, 300 dpi. Se imprime nítido hasta unos 12 × 10 cm." }
+  title: { en: "Logo for print", es: "Logo para impresión", vi: "Logo để in" }
+  note: { en: "TIFF, 300 dpi. Prints sharply up to about 12 × 10 cm.", es: "TIFF, 300 dpi. Se imprime nítido hasta unos 12 × 10 cm.", vi: "TIFF, 300 dpi. In sắc nét đến khoảng 12 × 10 cm." }
 - file: 03_App_Icons/straycats-app-icon-1024.png
   preview: app-icon-192.png
-  title: { en: "Square icon", es: "Ícono cuadrado" }
-  note: { en: "PNG, 1024 × 1024. Saibo's face on sunset orange, for avatars and thumbnails.", es: "PNG, 1024 × 1024. La cara de Saibo sobre naranja atardecer, para avatares y miniaturas." }
+  title: { en: "Square icon", es: "Ícono cuadrado", vi: "Biểu tượng vuông" }
+  note: { en: "PNG, 1024 × 1024. Saibo's face on sunset orange, for avatars and thumbnails.", es: "PNG, 1024 × 1024. La cara de Saibo sobre naranja atardecer, para avatares y miniaturas.", vi: "PNG, 1024 × 1024. Gương mặt Saibo trên nền cam hoàng hôn, dùng làm ảnh đại diện và ảnh thu nhỏ." }
 - file: 02_Web/straycats-social-no-underline-1200x630.jpg
   preview: images/straycats-social.jpg
-  title: { en: "Wide card", es: "Tarjeta horizontal" }
-  note: { en: "JPG, 1200 × 630. For social posts and article headers.", es: "JPG, 1200 × 630. Para redes sociales y encabezados de artículos." }
+  title: { en: "Wide card", es: "Tarjeta horizontal", vi: "Thẻ ngang" }
+  note: { en: "JPG, 1200 × 630. For social posts and article headers.", es: "JPG, 1200 × 630. Para redes sociales y encabezados de artículos.", vi: "JPG, 1200 × 630. Dùng cho bài đăng mạng xã hội và ảnh đầu bài viết." }

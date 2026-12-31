@@ -23,7 +23,7 @@
     <div class="app-progress-shot" data-rotate>
       {{- range $i, $shot := $latest }}
       {{- $name := path.Base $shot.Name }}
-      {{- $date := time.AsTime (substr $name 5 10) | time.Format "2 Jan 2006" }}
+      {{- $date := time.AsTime (substr $name 5 10) | time.Format (site.Params.shortDateFormat | default "2 Jan 2006") }}
       {{- $caption := partial "app-shot-caption.html" $shot }}
       {{- $img := $shot.Resize "560x webp q80" }}
       <figure class="app-progress-slide{{ if eq $i 0 }} is-active{{ end }}">

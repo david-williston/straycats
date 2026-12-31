@@ -23,7 +23,8 @@
     logo: BASE + "images/straycats-card-logo.webp",
     langs: {
       en: { title: "StrayCats", description: "An open-source, non-profit project, growing in the open, to make caring for cats easier by letting anyone see a cat's story.", tagline: "An open-source, non-profit project to make caring for cats easier.", cta: "Learn about the project", compactText: "Supports the StrayCats project", url: BASE },
-      es: { title: "StrayCats", description: "Un proyecto de código abierto y sin fines de lucro, que crece a la vista de todos, para que cuidar gatos sea más fácil, dejando que cualquiera vea la historia de un gato.", tagline: "Un proyecto de código abierto y sin fines de lucro para que cuidar gatos sea más fácil.", cta: "Conoce el proyecto", compactText: "Apoya el proyecto StrayCats", url: BASE + "es/" }
+      es: { title: "StrayCats", description: "Un proyecto de código abierto y sin fines de lucro, que crece a la vista de todos, para que cuidar gatos sea más fácil, dejando que cualquiera vea la historia de un gato.", tagline: "Un proyecto de código abierto y sin fines de lucro para que cuidar gatos sea más fácil.", cta: "Conoce el proyecto", compactText: "Apoya el proyecto StrayCats", url: BASE + "es/" },
+      vi: { title: "StrayCats", description: "Một dự án mã nguồn mở, phi lợi nhuận, lớn lên từng ngày một cách công khai, để việc chăm sóc mèo dễ dàng hơn bằng cách cho bất kỳ ai cũng có thể xem câu chuyện của một chú mèo.", tagline: "Một dự án mã nguồn mở, phi lợi nhuận, để việc chăm sóc mèo dễ dàng hơn.", cta: "Tìm hiểu về dự án", compactText: "Ủng hộ dự án StrayCats", url: BASE + "vi/" }
     }
   };
 
@@ -98,9 +99,10 @@
     attributeChangedCallback() { if (this._body) this._draw(this._data || FALLBACK); }
     _draw(data) {
       var l = (this.getAttribute("lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
-      if (l !== "es") l = "en";
-      var d = (data.langs && data.langs[l]) || {};
-      var f = FALLBACK.langs[l];
+      var langs = data.langs || {};
+      if (!langs[l] && !FALLBACK.langs[l]) l = "en";  // any language in card.json or above; else English
+      var d = langs[l] || {};
+      var f = FALLBACK.langs[l] || FALLBACK.langs.en;
       var url = https(d.url, f.url);
       var logo = https(data.logo, FALLBACK.logo);
       var variant = this.getAttribute("variant");

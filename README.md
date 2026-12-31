@@ -14,7 +14,7 @@ the cats nobody owns (and, one day, dogs).
 The most useful thing right now is your experience and your opinion, not code:
 
 - **Read** the stories and ideas: <https://straycats.love/>
-  ([en español](https://straycats.love/es/))
+  ([en español](https://straycats.love/es/), [tiếng Việt](https://straycats.love/vi/))
 - **Tell me what I'm missing**: reply to any story by email, or start a conversation in
   [Discussions](https://github.com/david-williston/straycats/discussions)
 - **Share a cat story**, react to an idea, or report a typo in an
@@ -61,12 +61,12 @@ last one, and a new idea a weight in the hundreds.
 
 ### Photos
 
-Pages with photos are *page bundles*: a folder holding `index.md`, `index.es.md` and the
-images, shared by both languages.
+Pages with photos are *page bundles*: a folder holding `index.md`, `index.es.md`,
+`index.vi.md` and the images, shared by all the languages.
 
 ```
 content/posts/the-cats-nobody-owns/
-  index.md        index.es.md
+  index.md        index.es.md        index.vi.md
   cover.jpg       # landscape (3:2) cover, set in front matter under `cover:`
   vet-visit.jpg   # inline photo
 ```
@@ -84,13 +84,19 @@ and name the cats in it when you know who they are.
 
 ### Languages
 
-The site is in **English** (`/`) and **Spanish** (`/es/`). Each page has a translation
-alongside it with a `.es.md` suffix:
+The site is in **English** (`/`), **Spanish** (`/es/`) and **Vietnamese** (`/vi/`). Each page has
+its translations alongside it, with `.es.md` and `.vi.md` suffixes:
 
 ```
 content/posts/the-cats-nobody-owns.md      # English
 content/posts/the-cats-nobody-owns.es.md   # Español (give it a Spanish `slug:`)
+content/posts/the-cats-nobody-owns.vi.md   # Tiếng Việt (slugs are in the guide below)
 ```
+
+Vietnamese pages follow [`docs/vietnamese-guide.md`](docs/vietnamese-guide.md): voice, word list,
+titles and slugs. A few texts live outside the pages and need every language too: `i18n/`,
+`data/cats.yaml`, `data/press.yaml`, `data/app_screens.yaml` and the fallback text in
+`static/card.js`. A page missing a translation still links to that language's home page.
 
 Menus are per language in `hugo.yaml`; the home page (`layouts/home.html`) takes all its text from `i18n/` (keys starting with `home_`); the "Respond to this idea"
 box text lives in `i18n/`. In content, link to pages by their English path
@@ -102,6 +108,8 @@ The site publishes its whole text as one hidden page per language, made for Note
 
 - English: <https://straycats.love/notebooklm/>
 - Spanish: <https://straycats.love/es/notebooklm/>
+- Vietnamese: <https://straycats.love/vi/notebooklm/> (no audio has been made from it yet:
+  Vietnamese pages play the English audio and say so)
 
 Each starts with **what's new in this version** (the newest What's New entry, picked up
 automatically), then holds every story, idea and the About, Feedback and Saibo pages, with
@@ -246,7 +254,7 @@ For best results, put this in place of the Structure section of a prompt above:
    voices are AI-generated. The brief overview replaces the one on the About page and the deep
    dive the one on The Building Blocks (see those pages for the pattern):
    `{{</* youtube id="VIDEO_ID" title="…" loading="lazy" */>}}`
-3. Set `updated:` on that page and add the overview to What's New (both languages).
+3. Set `updated:` on that page and add the overview to What's New (every language).
 
 ### Making changes
 
@@ -278,10 +286,10 @@ Releases use calendar versions, tagged in git: `vYYYY.MM.DD` for the first relea
    (follow it with `gh run watch`). If the build or push fails, the new tag is deleted.
 
 Before releasing, add a section at the top of the **What's New** page for readers
-(`content/whats-new.md` and `content/whats-new.es.md`): a `## Month D, YYYY: Title` heading,
+(`content/whats-new.md`, `.es.md` and `.vi.md`): a `## Month D, YYYY: Title` heading,
 a `*Version vYYYY.MM.DD*` line, and bullets starting with **New:** or **Updated:** that link
 to the pages. On each page you changed meaningfully, set `updated: YYYY-MM-DD` in the front
-matter (both languages) so it shows "Updated …" under its title; pages dated after
+matter (every language) so it shows "Updated …" under its title; pages dated after
 `params.launched` show a "New" badge for 14 days automatically.
 
 The technical **Change history** page (`content/change-history.md`, linked from What's New)

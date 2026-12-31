@@ -2,7 +2,7 @@
 title: "Cómo ayudar"
 slug: "como-ayudar"
 summary: "Todavía no hay una app a la que unirse ni nada en lo que inscribirse. Aquí tienes formas sencillas de ayudar, desde un saludo de una línea hasta una charla más larga."
-updated: 2026-11-07
+updated: 2026-12-31
 ShowToc: false
 ShowReadingTime: false
 ShowPostNavLinks: false
@@ -18,7 +18,7 @@ Aquí abajo hay algunas formas de compartirla, desde una sola línea hasta una b
 conversación. Empieza por donde te resulte fácil. Nada de esto se convierte en un compromiso,
 ni para ti ni para mí.
 
-**Yo leo personalmente cada mensaje, y haré lo posible por contestarte.** En español o en inglés, como prefieras.
+**Yo leo personalmente cada mensaje, y haré lo posible por contestarte.** En español, en inglés o en vietnamita, como prefieras. (El vietnamita lo leo y lo contesto con un traductor.)
 
 {{< contact-channels >}}
 

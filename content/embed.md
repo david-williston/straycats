@@ -5,7 +5,7 @@ ShowToc: true
 ShowReadingTime: false
 ShowPostNavLinks: false
 comments: false
-updated: 2026-11-05
+updated: 2026-12-31
 ---
 
 If you run a clinic, shelter or rescue and want to show you support the cats' side of things, you
@@ -60,7 +60,7 @@ Add these to the `<straycats-card>` tag, for example `<straycats-card lang="es" 
 
 | Option | Values | Default |
 |---|---|---|
-| `lang` | `en` or `es` | your page's language, else `en` |
+| `lang` | `en`, `es` or `vi` | your page's language, else `en` |
 | `variant` | `card` (logo, description and link), `medium` (smaller, always side by side, made for phones and narrow columns) or `compact` (one line) | `card` |
 | `theme` | `light`, `dark` or `auto` (follows the visitor's device) | `auto` |
 

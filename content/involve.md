@@ -1,7 +1,7 @@
 ---
 title: "Get involved"
 summary: "There's no app to join yet and nothing to sign up for. Here are easy ways to help, from a one-line hello to a longer chat."
-updated: 2026-11-07
+updated: 2026-12-31
 ShowToc: false
 ShowReadingTime: false
 ShowPostNavLinks: false
@@ -16,8 +16,8 @@ adoption, one you had to give up, or one left behind. What would have made it ea
 are some ways to share that, from a single line to a proper conversation. Start wherever
 feels easy. None of it adds up to a commitment, for you or for me.
 
-**Every message is read by me, personally, and I'll do my best to write back.** English or Spanish, either
-is fine.
+**Every message is read by me, personally, and I'll do my best to write back.** English, Spanish or
+Vietnamese, any of them is fine. (I read and answer Vietnamese with a translation tool.)
 
 {{< contact-channels >}}
 
