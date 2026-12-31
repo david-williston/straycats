@@ -12,6 +12,21 @@ comments: false
 ¿Ya habías venido? Esto es lo nuevo y lo que ha cambiado, empezando por lo más reciente. Las
 páginas que cambiaron también dicen **Nuevo** o **Actualizado** debajo de su título.
 
+## 31 de diciembre de 2026: El sitio en vietnamita
+
+*Versión v2026.12.31*
+
+- **Nuevo:** todo el sitio está ahora en [vietnamita](https://straycats.love/vi/), además de en
+  inglés y en español: todas las historias e ideas, y un [collar de papel](/ideas/paper-collar/)
+  para imprimir. Los audios siguen estando en inglés y en español. Si algo suena raro,
+  [dímelo](/feedback/), por favor.
+- **Actualizado:** también puedes escribirme en vietnamita. En [Cómo ayudar](/involve/) te digo
+  cómo.
+- **Actualizado:** la [especificación del collar de papel](/ideas/paper-collar-spec/) ahora indica
+  el mismo ajuste en todas partes: unos dos dedos debajo del collar, o uno para gatitos.
+- **Actualizado:** [Datos abiertos y tecnología](/ideas/open-data-and-tech/) ahora dice cuál es la
+  licencia del proyecto: AGPL-3.0.
+
 ## 29 de diciembre de 2026: Tarjetas para un gato perdido y otras grandes noticias
 
 *Versión v2026.12.29*

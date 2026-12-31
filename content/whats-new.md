@@ -11,6 +11,20 @@ comments: false
 Been here before? Here's what's new and what's changed, newest first. Pages that changed
 also say **New** or **Updated** under their title.
 
+## December 31, 2026: The site in Vietnamese
+
+*Version v2026.12.31*
+
+- **New:** the whole site is now in [Vietnamese](https://straycats.love/vi/), next to English and
+  Spanish: every story and idea, and a [paper collar](/ideas/paper-collar/) to print. The
+  recordings are still in English and Spanish. If something reads oddly, please
+  [tell me](/feedback/).
+- **Updated:** you can write to me in Vietnamese too. [Get involved](/involve/) says how.
+- **Updated:** the [paper collar specification](/ideas/paper-collar-spec/) now gives the same fit
+  throughout: about two fingers under the collar, or one for kittens.
+- **Updated:** [Open Data & Tech Stack](/ideas/open-data-and-tech/) now names the project's
+  license, AGPL-3.0.
+
 ## December 29, 2026: Cards for a missing cat, and other big news
 
 *Version v2026.12.29*
