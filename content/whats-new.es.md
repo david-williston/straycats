@@ -348,15 +348,15 @@ La app sigue siendo un prototipo muy temprano, así que todavía no se puede des
 *Versión v2026.10.30.5*
 
 - **Nuevo:** ahora puedes aportar un poquito para mantener el sitio en pie desde
-  [Cómo ayudar](/como-ayudar/). No hay recompensas ni compromisos, y está perfecto si prefieres
+  [Cómo ayudar](/involve/). No hay recompensas ni compromisos, y está perfecto si prefieres
   simplemente saludar.
 
 ## 30 de octubre de 2026: Páginas que encajan con la idea
 
 *Versión v2026.10.30.4*
 
-- **Cambio:** las páginas de [Prensa](/press/), [Ideas](/ideas/), [Cómo ayudar](/como-ayudar/),
-  [Opinión](/comparte-tu-opinion/) y [Hablemos](/hablemos/) ahora hablan con cualquiera que cuide
+- **Cambio:** las páginas de [Prensa](/press/), [Ideas](/ideas/), [Cómo ayudar](/involve/),
+  [Opinión](/feedback/) y [Hablemos](/talk/) ahora hablan con cualquiera que cuide
   a un gato, no solo con quien cuida callejeros. Cómo ayudar pregunta qué situación has vivido:
   un gato propio, el de un vecino, un callejero, uno recién adoptado, uno que tuviste que dar o
   uno que quedó atrás, y qué te lo habría hecho más fácil.
@@ -385,7 +385,7 @@ La app sigue siendo un prototipo muy temprano, así que todavía no se puede des
 
 *Versión v2026.10.30.1*
 
-- **Nuevo:** una página [Cómo ayudar](/como-ayudar/), con formas de colaborar desde un saludo de
+- **Nuevo:** una página [Cómo ayudar](/involve/), con formas de colaborar desde un saludo de
   una línea hasta una buena conversación: correo, Telegram, WhatsApp, GitHub, compartir la
   historia de un gato, ofrecer una habilidad o pasar la voz.
 - **Nuevo:** cada idea e historia termina ahora con una pregunta concreta y botones para
@@ -394,7 +394,7 @@ La app sigue siendo un prototipo muy temprano, así que todavía no se puede des
 - **Nuevo:** formularios sencillos en GitHub para compartir la historia de un gato, opinar sobre
   una idea, ofrecer ayuda o avisar de un problema del sitio.
 - **Cambio:** el menú ahora tiene Cómo ayudar en lugar de Comparte tu opinión. La página de
-  [opinión](/comparte-tu-opinion/) sigue ahí.
+  [opinión](/feedback/) sigue ahí.
 
 ## 21 de octubre de 2026: Saibo, la cara de Stray Cats
 
