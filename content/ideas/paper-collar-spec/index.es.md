@@ -6,7 +6,7 @@ weight: 521
 tags: ["perdidos-y-encontrados", "seguridad", "comunidad"]
 summary: "SC-PC-001 Rev A, un borrador de especificación de fabricación de un collar de papel ya hecho: cuatro tallas, un punto débil que cede primero, un trinquete de un solo sentido y una etiqueta NFC que solo guarda un ID. Redactada con IA para abrir la conversación, y probablemente equivocada en muchas cosas."
 question: "¿Valdría la pena fabricar un collar así, y qué te gustaría ver probado primero?"
-updated: 2026-11-20
+updated: 2026-12-31
 cover:
   image: "collar-render.jpg"
   alt: "Una imagen de un collar de papel para gatos en forma de anillo, con un lado crema estampado con gatos naranjas y grises, flores rosas y hojas verdes y amarillas, y un interior verde azulado con huellas crema. Una pequeña cápsula NFC crema con un símbolo de señal está al frente, una hebilla de trinquete blanca está a la derecha, una fila de pequeñas perforaciones está a la izquierda, y hay gotas de agua sobre el papel"
@@ -76,7 +76,7 @@ el collar lleva un ID, no datos personales.
 {{< photo src="fig1-plan-view.svg" alt="Vista en planta del collar de papel, talla M. Una tira horizontal de 335 mm con una cabeza de trinquete (ranura y gatillo) a la izquierda, un punto débil de perforación calibrada, una cápsula NFC con un inlay de 12 por 19 mm, y una zona de dientes con paso de 3 mm y una cola afilada a la derecha. Las medidas indicadas son 24 mm de cabeza, 12 mm de ancho de tira, 26 mm de cápsula y 50 mm de zona de dientes." caption="Fig. 1: Vista en planta, talla M, dibujada a escala. Todas las medidas en mm. Dibujo de concepto, no es un producto real. (Etiquetas en inglés.)" >}}
 
 La circunferencia cerrada es el cuello más 20 mm para gatitos y el cuello más 30 mm para adultos,
-de modo que quepa un dedo debajo. El trinquete se ajusta en un rango de 60 mm. El largo de la
+de modo que quepan unos dos dedos debajo (uno para gatitos). El trinquete se ajusta en un rango de 60 mm. El largo de la
 tira es la cabeza de 24 mm, más la circunferencia máxima, más 10 mm de margen para recortar. Los
 rangos de cuello siguen las tablas de tallas de collares para gatos del mercado (ver Fuentes).
 

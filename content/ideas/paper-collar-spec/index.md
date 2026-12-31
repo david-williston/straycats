@@ -5,7 +5,7 @@ weight: 521
 tags: ["lost-and-found", "safety", "community"]
 summary: "SC-PC-001 Rev A, a draft manufacturing specification for a ready-made paper collar: four sizes, a weak link that releases first, a one-way ratchet and an NFC tag that holds only an ID. Drafted with AI to get people talking, and probably wrong in many ways."
 question: "Would a ready-made collar like this be worth making, and what would you want to see tested first?"
-updated: 2026-11-20
+updated: 2026-12-31
 cover:
   image: "collar-render.jpg"
   alt: "A render of a ring-shaped paper cat collar with a cream side printed with orange and grey cats, pink flowers and green and yellow leaves, and a teal inside with cream paw prints. A small cream NFC pod with a signal symbol sits on the front, a white ratchet buckle is at the right, a row of small perforations is on the left, and water droplets sit on the paper"
@@ -72,8 +72,8 @@ carries an ID, not personal data.
 
 {{< photo src="fig1-plan-view.svg" alt="Plan view of the paper collar, size M. A horizontal strip 335 mm long with a ratchet head (slot and pawl) at the left, a calibrated perforation weak link, an NFC pod holding a 12 by 19 mm inlay, and a tooth field with 3 mm pitch and a tapered tail at the right. Labelled dimensions are 24 mm for the head, 12 mm for the strap width, 26 mm for the pod and 50 mm for the tooth field." caption="Fig. 1: Plan view, size M, drawn to scale. All dimensions in mm. Concept drawing, not a real product." >}}
 
-Closed circumference is neck plus 20 mm for kittens and neck plus 30 mm for adults, so a finger
-fits under it. The ratchet adjusts over a 60 mm range. Strap length is the 24 mm head, plus the
+Closed circumference is neck plus 20 mm for kittens and neck plus 30 mm for adults, so about
+two fingers (one for kittens) fit under it. The ratchet adjusts over a 60 mm range. Strap length is the 24 mm head, plus the
 maximum circumference, plus a 10 mm trim allowance. Neck ranges follow commercial cat collar size
 charts (see Sources).
 
