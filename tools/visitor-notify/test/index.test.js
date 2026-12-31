@@ -44,6 +44,7 @@ test('a visit is sent to Telegram with city, country, site and page', async () =
   eq.match(sent[0].body.text, /Calgary, Alberta, CA/);
   eq.match(sent[0].body.text, /\nstraycats\.love\/posts\/ninja\/$/);
   eq.doesNotMatch(sent[0].body.text, /x=1/);
+  eq.deepEqual(sent[0].body.link_preview_options, { is_disabled: true });
 });
 
 test('other sites are refused and nothing is sent', async () => {

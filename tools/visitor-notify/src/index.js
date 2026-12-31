@@ -101,6 +101,8 @@ export default {
             chat_id: env.TELEGRAM_CHAT_ID,
             text,
             disable_notification: false,
+            // Keep the page link, without its picture card filling the chat.
+            link_preview_options: { is_disabled: true },
           }),
         },
       ).catch(() => {}),
