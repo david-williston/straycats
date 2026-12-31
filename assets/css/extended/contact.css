@@ -30,5 +30,6 @@
 .respond .respond-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0; }
 .respond .respond-more { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Footer contact strip (contact-strip shortcode) */
+/* Footer contact strip (contact-strip shortcode); it may wrap, or phones would scroll sideways */
+.footer span.contact-strip:last-child { white-space: normal; }
 .footer .contact-strip a { text-decoration: underline; text-underline-offset: 3px; }
