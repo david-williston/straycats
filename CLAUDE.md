@@ -1,7 +1,7 @@
 # Stray Cats
 
-The project website for Stray Cats: a Hugo + PaperMod site in English (`/`) and Spanish
-(`/es/`), published to GitHub Pages. See README.md for running locally, adding content,
+The project website for Stray Cats: a Hugo + PaperMod site in English (`/`), Spanish
+(`/es/`) and Vietnamese (`/vi/`), published to GitHub Pages. See README.md for running locally, adding content,
 photos, languages and releases.
 
 ```bash
@@ -31,14 +31,14 @@ into any file.
 - **Pushing doesn't publish.** Releasing is a separate step from an up-to-date `main`
   (`npm run deploy`), so several commits can go out in one release. `scripts/release.mjs`
   builds locally before tagging and deletes the tag if the build fails, so nothing broken gets
-  published. Before releasing, add the release's section to What's New (`content/whats-new.md`
-  and `.es.md`), and `updated:` dates on changed pages, as a commit on `main` (no PR needed;
+  published. Before releasing, add the release's section to What's New (`content/whats-new.md`,
+  `.es.md` and `.vi.md`), and `updated:` dates on changed pages, as a commit on `main` (no PR needed;
   see README).
 - **Tags mean shipped**: `vYYYY.MM.DD[.N]` tags are created only by `scripts/release.mjs`.
 - **Commit subjects are public.** The Change history page lists them, so write plain sentences
   for visitors ("Add the NotebookLM audio overviews"), not `feat:`-style prefixes.
-- **Both languages, always.** Every content change goes into the `.md` and the `.es.md`, with
-  `alt` text in each.
+- **Every language, always.** Every content change goes into the `.md`, the `.es.md` and the
+  `.vi.md`, with `alt` text in each. Vietnamese follows `docs/vietnamese-guide.md`.
 - **App screenshots are the app's history.** After visible changes to the app in `app/`, capture
   the Pixel 9 (`adb exec-out screencap -p`), shrink it to a JPEG about 1200px tall at quality 70
   (`sips -Z 1200 --setProperty format jpeg --setProperty formatOptions 70`), and save it in
@@ -93,10 +93,10 @@ When a request arrives:
   not commit, push, open PRs, merge, tag or deploy unless the brief says to. A worker in a
   worktree commits only to its own branch, and you bring that work into `main`.
 - **Briefs carry the Conventions that apply.** Spell out the ones a worker needs, for example:
-  every content change goes into both the `.md` and the `.es.md` with `alt` text in each;
+  every content change goes into the `.md`, the `.es.md` and the `.vi.md` with `alt` text in each;
   commit subjects are plain public sentences; `updated:` dates on changed pages; never write the
   Telegram bot token or chat id into any file.
-- **Review checks the Conventions too**, not just correctness: both languages, `alt` text, and
+- **Review checks the Conventions too**, not just correctness: every language, `alt` text, and
   that the site builds (`hugo`), since `npm run build` must pass before pushing.
 - Pushing and releasing stay with David: push only when he says to, and only
   `scripts/release.mjs` (`npm run deploy`) creates tags.
